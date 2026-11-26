@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-GB" class="no-js" data-tod="dusk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh House, Northumberland: nine rooms beside the tide (sample site)</title>
+<meta name="description" content="A sample Cinematic website by Bale Studios for a made-up nine-room hotel on the Northumberland coast.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine-core.css">
+<style>
+/* Concept: a house that runs on the tide. The site reads like the hotel's own logbook:
+   today's tide on the first screen, the rooms as an index you point at, the day as a
+   timetable, supper as a printed card, and a drawn chart of the coast to find the door. */
+:root{
+  --sea:#0c1626; --sea-2:#14233a; --mist:#e9edee; --paper:#f7f4ec; --ink:#16202c; --dim:#4d5966;
+  --brass:#b98a4e; --brass-ink:#7a5626; --line:rgba(22,32,44,.18);
+  --display:"Libre Caslon Display",Georgia,serif; --text:"Libre Caslon Text",Georgia,serif; --body:Figtree,system-ui,sans-serif;
+  --pad:clamp(20px,4.4vw,72px); --ease:cubic-bezier(.2,.8,.2,1);
+  --c-bg:var(--sea); --c-ink:var(--paper); --c-accent:var(--brass); --c-on-accent:var(--sea); --c-display:var(--display);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{list-style:none;padding:0}
+img,video,svg{display:block}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:12px;z-index:120;background:#fff;color:#111;padding:10px 14px;transform:translateY(-300%)}.skip:focus{transform:none}
+.sample{position:relative;z-index:30;background:#050505;color:#e6e3dc;font-size:.8125rem;line-height:1.4;padding:9px var(--pad);display:flex;gap:16px;justify-content:space-between;align-items:center}
+.sample a{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 24px;border-radius:2px;font:600 .9375rem/1 var(--body);letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid transparent;background:var(--brass);color:var(--sea);transition:background-color .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:#d0a468;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn--ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn--ghost:hover{background:var(--paper);color:var(--sea);border-color:var(--paper)}
+.eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--brass-ink)}
+
+/* header: the name in the middle, the four doors either side */
+.top{position:absolute;z-index:20;left:0;right:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:20px var(--pad);color:var(--paper)}
+.top ul{display:flex;gap:28px;font-size:.9375rem;font-weight:500}
+.top ul:last-of-type{justify-content:flex-end;align-items:center}
+.top ul a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding:12px 0;transition:background-size .3s var(--ease)}
+.top ul a:hover{background-size:100% 1px}
+.brand{font:400 clamp(1.35rem,2vw,1.7rem)/1 var(--display);letter-spacing:.01em;text-decoration:none;text-align:center;min-height:44px;display:grid;place-items:center}
+.brand small{display:block;font:600 .6875rem/1 var(--body);letter-spacing:.28em;text-transform:uppercase;margin-top:6px;opacity:.8}
+.top .btn{min-height:44px;padding:0 18px;font-size:.875rem}
+.top__m{display:none!important}
+.top ul a.btn{background:var(--brass);color:var(--sea);padding:0 18px}
+.top ul a.btn:hover{background:#d0a468}
+
+/* hero: the view, at the hour you choose, with today's log on glass */
+.hero{position:relative;min-height:calc(100svh - 38px);display:grid;align-content:end;color:var(--paper);overflow:hidden;isolation:isolate;padding:140px var(--pad) clamp(28px,4vw,56px)}
+.stack{position:absolute;inset:0;z-index:-2;background:#0a1530}
+.stack>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease)}
+html[data-tod="dawn"] [data-is="dawn"],html[data-tod="dusk"] [data-is="dusk"],html[data-tod="night"] [data-is="night"]{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(6,11,22,.55),transparent 28%,transparent 48%,rgba(6,11,22,.78))}
+.hero__row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,25rem);gap:clamp(28px,5vw,90px);align-items:end}
+.hero h1{font:400 clamp(3.2rem,6.4vw,6.6rem)/.95 var(--display);letter-spacing:-.01em;text-shadow:0 2px 40px rgba(4,8,20,.45)}
+.hero h1 i{font-family:var(--text);font-style:italic;font-size:.86em}
+.hero__lead{max-width:34rem;margin:22px 0 26px;font-size:1.125rem;color:#eef1f6}
+.log{background:rgba(12,22,38,.46);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(233,237,238,.22);border-radius:4px;padding:22px 24px}
+.log h2{font:600 .75rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.log dl{display:grid;grid-template-columns:1fr auto;gap:0 20px;margin-top:14px}
+.log dt,.log dd{padding:11px 0;border-top:1px solid rgba(233,237,238,.18)}
+.log dd{font:400 1.25rem/1 var(--text);font-variant-numeric:tabular-nums;text-align:right}
+.log__foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:18px}
+.seg{display:inline-flex;gap:3px;padding:3px;border-radius:999px;border:1px solid rgba(233,237,238,.3)}
+.seg button{font:500 .875rem/1 var(--body);color:inherit;background:none;border:0;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.seg button:hover{background:rgba(233,237,238,.16)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--sea)}
+.quiet{font:500 .8125rem/1 var(--body);color:inherit;background:none;border:0;min-height:40px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero__lead,.hero .btn,.log{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease) .5s,transform 1s var(--ease) .5s}
+  .is-ready .hero h1,.is-ready .hero__lead,.is-ready .hero .btn,.is-ready .log{opacity:1;transform:none}
+  .is-ready .hero__lead{transition-delay:.62s}.is-ready .hero .btn{transition-delay:.72s}.is-ready .log{transition-delay:.86s}
+}
+.is-still .hero h1,.is-still .hero__lead,.is-still .hero .btn,.is-still .log{opacity:1;transform:none}
+
+main>section{padding:clamp(84px,10vw,160px) var(--pad)}
+h2{font:400 clamp(2.6rem,5.6vw,5.4rem)/1 var(--display);letter-spacing:-.005em}
+h2 i{font-family:var(--text);font-style:italic;font-size:.88em}
+.lead{max-width:34rem;color:var(--dim);margin-top:18px;font-size:1.0625rem}
+
+/* rooms: an index of names; point at one and its picture comes up */
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(36px,6vw,110px);align-items:start}
+.rooms__list{margin-top:clamp(30px,4vw,56px);border-top:1px solid var(--line)}
+.rooms__list a{display:grid;grid-template-columns:3rem 1fr auto;align-items:baseline;gap:4px 18px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding-left .3s var(--ease),color .2s var(--ease)}
+.rooms__list a:hover,.rooms__list a:focus-visible{padding-left:12px;color:var(--brass-ink)}
+.rooms__list .n{font:400 .9375rem/1 var(--text);color:var(--dim);font-variant-numeric:tabular-nums}
+.rooms__list b{font:400 clamp(1.8rem,3vw,2.7rem)/1.05 var(--display)}
+.rooms__list em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rooms__list span:last-child{grid-column:2/4;color:var(--dim);font-size:.9375rem}
+.rooms__pics{position:sticky;top:6vh;aspect-ratio:3/4;max-height:86vh;width:100%;border-radius:3px;overflow:hidden;background:var(--sea)}
+.rooms__pics .frame{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease)}
+.rooms__pics .frame.is-on{opacity:1}
+.rooms__pics .frame img{inset:0;height:100%;transform:none}
+
+/* a day here: a timetable, three columns, read left to right */
+.day{background:var(--sea);color:var(--paper)}
+.day .eyebrow{color:var(--brass)}
+.day .lead{color:#b9c3d0}
+.timetable{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,5vw,76px)}
+.timetable li{display:grid;gap:16px;align-content:start}
+.timetable time{font:400 clamp(2.6rem,4.4vw,4rem)/1 var(--text);font-variant-numeric:tabular-nums;color:var(--brass);border-top:1px solid rgba(233,237,238,.25);padding-top:18px}
+.timetable figure{aspect-ratio:4/5;border-radius:3px;overflow:hidden}
+.timetable figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.timetable li:hover figure img{transform:scale(1.03)}
+.timetable h3{font:400 1.6rem/1.15 var(--display)}
+.timetable p{color:#b9c3d0;max-width:24rem}
+
+/* supper: the photograph and tonight's printed card */
+.supper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0!important;background:var(--paper)}
+.supper figure{min-height:100%;aspect-ratio:4/5}
+.supper figure img{width:100%;height:100%;object-fit:cover}
+.supper__card{padding:clamp(56px,8vw,130px) clamp(28px,6vw,110px);display:grid;align-content:center}
+.card{margin-top:clamp(30px,4vw,48px);border:1px solid var(--ink);padding:clamp(26px,3vw,40px);text-align:center;background:#fffdf7;box-shadow:0 1px 0 var(--ink),0 30px 50px -30px rgba(22,32,44,.35)}
+.card h3{font:400 .8125rem/1 var(--body);letter-spacing:.24em;text-transform:uppercase}
+.card ol{margin:22px 0 18px;display:grid;gap:16px}
+.card li{font:400 1.25rem/1.3 var(--text)}
+.card li i{display:block;font-size:.9rem;color:var(--dim);margin-top:2px}
+.card p{font:italic 400 1rem/1.4 var(--text);color:var(--dim);border-top:1px solid var(--line);padding-top:16px}
+.supper dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:28px;font-size:.9375rem}
+.supper dt{color:var(--dim)}
+.supper dd{font-variant-numeric:tabular-nums}
+
+/* getting here: a drawn chart of the coast */
+.here{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,110px);align-items:center}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:clamp(10px,1.4vw,18px)}
+.chart svg{width:100%;height:auto}
+.chart text{font-family:var(--body);fill:var(--ink)}
+.here ol{margin:28px 0 32px;border-top:1px solid var(--line)}
+.here li{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.here li b{font-weight:600}
+.here li span{color:var(--dim)}
+.here address{font-style:normal;margin-top:18px;color:var(--dim);font-size:.9375rem}
+
+footer{background:var(--sea);color:#b9c3d0;padding:clamp(40px,5vw,64px) var(--pad);display:grid;grid-template-columns:auto 1fr auto;gap:16px 40px;align-items:end;font-size:.9375rem}
+footer .brand{color:var(--paper);text-align:left;place-items:start}
+footer p{max-width:36rem}
+
+@media (max-width:1000px){
+  .top{grid-template-columns:1fr auto}
+  .top ul{display:none}
+  .top__m{display:inline-flex!important}
+  .brand{text-align:left;place-items:start}
+  .hero__row{grid-template-columns:1fr}
+  .log{max-width:30rem}
+  .rooms,.here{grid-template-columns:1fr}
+  .rooms__pics{position:relative;top:0;aspect-ratio:4/3;order:-1}
+  .timetable{grid-template-columns:1fr;gap:56px}
+  .timetable li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .timetable time{grid-column:1/-1}
+  .supper{grid-template-columns:1fr}
+  .supper figure{aspect-ratio:4/3}
+  footer{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .sample{flex-direction:column;align-items:flex-start;gap:4px}
+  .hero{padding-top:120px}
+  .hero .btn{width:100%}
+  .timetable li{grid-template-columns:1fr}
+  .rooms__list a{grid-template-columns:2.2rem 1fr}
+  .rooms__list em{grid-column:2}
+  .here li{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:360px){.top .btn{padding:0 12px;font-size:.8125rem}.seg button{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true"><span><b>Saltmarsh House</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Cinematic style. Saltmarsh House is a made-up business, so its prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+
+<header class="top">
+  <ul>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#day">A day here</a></li>
+  </ul>
+  <a class="brand" href="#main">Saltmarsh House<small>Alnmouth</small></a>
+  <ul>
+    <li><a href="#supper">Supper</a></li>
+    <li><a href="#here">Getting here</a></li>
+    <li><a class="btn" href="#here">Ask about dates</a></li>
+  </ul>
+  <a class="btn top__m" href="#here">Ask about dates</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="stack">
+      <img data-is="dawn" src="img/hotel-hero-dawn.jpg" alt="">
+      <video data-is="dawn" data-key="tod" src="img/hotel-hero-dawn.mp4" poster="img/hotel-hero-dawn.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <img data-is="dusk" src="img/hotel-hero-dusk.jpg" alt="" fetchpriority="high">
+      <video data-is="dusk" data-key="tod" src="img/hotel-hero-dusk.mp4" poster="img/hotel-hero-dusk.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+      <img data-is="night" src="img/hotel-hero-night.jpg" alt="">
+      <video data-is="night" data-key="tod" src="img/hotel-hero-night.mp4" poster="img/hotel-hero-night.jpg" muted playsinline loop preload="none" aria-hidden="true"></video>
+    </div>
+    <div class="hero__row">
+      <div>
+        <h1>Nine rooms, forty steps <i>from the tide.</i></h1>
+        <p class="hero__lead">A former harbour master's house on the Northumberland coast, with a kitchen that cooks what the boats land.</p>
+        <a class="btn" href="#rooms">See the nine rooms</a>
+      </div>
+      <aside class="log" aria-label="Today at the house">
+        <h2>Today at the house</h2>
+        <dl>
+          <dt>Sunrise</dt><dd>07.58</dd>
+          <dt>High water</dt><dd>14.06</dd>
+          <dt>Supper from</dt><dd>18.30</dd>
+          <dt>Rooms free tonight</dt><dd>2</dd>
+        </dl>
+        <div class="log__foot">
+          <div class="seg" role="group" aria-label="Time of day in the picture">
+            <button data-switch="tod" data-value="dawn" aria-pressed="false">Dawn</button>
+            <button data-switch="tod" data-value="dusk" aria-pressed="true">Dusk</button>
+            <button data-switch="tod" data-value="night" aria-pressed="false">Night</button>
+          </div>
+          <button class="quiet" data-pause="Pause the sea" data-play="Play the sea" aria-pressed="false">Pause the sea</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="rooms" id="rooms">
+    <div>
+      <p class="eyebrow">The rooms</p>
+      <h2 style="margin-top:16px">Six of the nine rooms <i>look out to sea.</i></h2>
+      <p class="lead">Every room has a deep bath, a wool blanket from the mill up the valley and a window that opens. Breakfast is included.</p>
+      <ol class="rooms__list">
+        <li><a href="#here" data-shows="#r1"><span class="n">1–4</span><b>Harbour rooms</b><em>from £185</em><span>First floor, with the sea across the whole window.</span></a></li>
+        <li><a href="#here" data-shows="#r2"><span class="n">5</span><b>The Lookout</b><em>from £240</em><span>The top floor under the eaves, with a bath by the window.</span></a></li>
+        <li><a href="#here" data-shows="#r3"><span class="n">6–8</span><b>Garden rooms</b><em>from £150</em><span>Quieter, at the back. Dogs are welcome in these three.</span></a></li>
+        <li><a href="#here" data-shows="#r4"><span class="n">9</span><b>The Boathouse</b><em>from £275</em><span>A stone building of its own, with a stove and a deck.</span></a></li>
+      </ol>
+    </div>
+    <div class="rooms__pics">
+      <figure class="frame is-on" id="r1"><img src="img/hotel-room.jpg" alt="A bedroom with white linen and an open window onto the sea" loading="lazy"></figure>
+      <figure class="frame" id="r2"><img src="img/hotel-bath.jpg" alt="A roll-top bath under attic eaves beside a window over the sea" loading="lazy"></figure>
+      <figure class="frame" id="r3"><img src="img/hotel-garden.jpg" alt="A bedroom with its door open onto a walled garden" loading="lazy"></figure>
+      <figure class="frame" id="r4"><img src="img/hotel-boathouse.jpg" alt="A stone boathouse above a slipway at dusk, its window lit" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="day" id="day">
+    <p class="eyebrow">A day here</p>
+    <h2 style="margin-top:16px;max-width:16ch">The house keeps the hours <i>of the coast.</i></h2>
+    <ol class="timetable">
+      <li><time>8.00</time><figure><img src="img/hotel-breakfast.jpg" alt="A breakfast table by a bright window with the sea beyond" loading="lazy"></figure><div><h3>Breakfast faces east</h3><p>Kippers from Craster, eggs from the farm on the hill, and coffee that keeps coming.</p></div></li>
+      <li><time>11.00</time><figure><img src="img/hotel-beach.jpg" alt="A path through the dunes onto a wide empty beach" loading="lazy"></figure><div><h3>Three miles of sand</h3><p>Usually nobody on it. We lend wellingtons, windbreaks and a flask.</p></div></li>
+      <li><time>21.00</time><figure><img src="img/hotel-hero-night.jpg" alt="The house lit up on its headland at night, above the dark water" loading="lazy" style="object-position:30% 50%"></figure><div><h3>Lights on the headland</h3><p>The fires are lit, the bar is honest and the tide is on its way back in.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="supper" id="supper">
+    <figure><img src="img/hotel-supper.jpg" alt="Roast fish on a dark wooden table by candlelight" loading="lazy"></figure>
+    <div class="supper__card">
+      <p class="eyebrow">Supper</p>
+      <h2 style="margin-top:16px">Written at four, <i>when the boats come in.</i></h2>
+      <div class="card">
+        <h3>Tonight</h3>
+        <ol>
+          <li>Crab on toast<i>brown butter, lemon</i></li>
+          <li>Turbot from the Amble boats<i>mussels, leeks, cider</i></li>
+          <li>Burnt cream<i>rhubarb from the garden</i></li>
+        </ol>
+        <p>Three courses, £46. Something for people who don't eat fish, always.</p>
+      </div>
+      <dl>
+        <dt>Supper</dt><dd>Wednesday to Sunday, from 6.30</dd>
+        <dt>Not staying?</dt><dd>You're welcome. Please book by email</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="here" id="here">
+    <figure class="chart" aria-hidden="true">
+      <svg viewBox="0 0 600 460" role="img">
+        <rect width="600" height="460" fill="#dfe7ea"/>
+        <path d="M0 0H360C345 40 352 80 330 110C312 136 318 170 300 198C288 218 300 246 286 270C270 296 280 330 262 356C248 378 256 420 240 460H0Z" fill="#f7f4ec"/>
+        <path d="M360 0C345 40 352 80 330 110C312 136 318 170 300 198C288 218 300 246 286 270C270 296 280 330 262 356C248 378 256 420 240 460" fill="none" stroke="#16202c" stroke-width="1.5"/>
+        <path d="M372 0C357 42 364 82 342 113C324 139 330 172 312 200C300 220 312 248 298 272C282 298 292 332 274 358C260 380 268 420 252 460" fill="none" stroke="#16202c" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        <path d="M120 0C130 90 180 140 214 196C232 226 250 240 290 236" fill="none" stroke="#7a5626" stroke-width="2.5"/>
+        <path d="M60 460C90 380 120 330 150 300C180 270 230 262 262 250" fill="none" stroke="#4d5966" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        <circle cx="290" cy="236" r="9" fill="#b98a4e" stroke="#16202c" stroke-width="2"/>
+        <text x="306" y="232" font-size="15" font-weight="600">Saltmarsh House</text>
+        <text x="306" y="251" font-size="12" fill="#4d5966">40 steps to the sand</text>
+        <circle cx="120" cy="22" r="6" fill="#16202c"/>
+        <text x="132" y="27" font-size="13">Alnmouth station</text>
+        <text x="96" y="110" font-size="12" fill="#7a5626">12 minutes by taxi</text>
+        <text x="70" y="420" font-size="12" fill="#4d5966">A1068 from Alnwick</text>
+        <text x="440" y="300" font-size="15" letter-spacing="4" fill="#4d5966">NORTH SEA</text>
+        <path d="M540 40v34m0-34-8 14m8-14 8 14" stroke="#16202c" stroke-width="1.5" fill="none"/>
+        <text x="535" y="92" font-size="12">N</text>
+      </svg>
+    </figure>
+    <div>
+      <p class="eyebrow">Getting here</p>
+      <h2 style="margin-top:16px">Tell us your dates. <i>We'll hold the room.</i></h2>
+      <ol>
+        <li><b>By train</b><span>Alnmouth station is on the main line, then twelve minutes by taxi. We'll book one for you.</span></li>
+        <li><b>By car</b><span>Off the A1068, with parking for every room behind the house.</span></li>
+        <li><b>Check in</b><span>From 3, and out by 11. Later if the room is free.</span></li>
+      </ol>
+      <a class="btn" href="mailto:stay@saltmarsh-house.example?subject=Dates">Email us your dates</a>
+      <address>Riverside Road, Alnmouth, Northumberland. stay@saltmarsh-house.example</address>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand">Saltmarsh House<small>Alnmouth</small></span>
+  <p>A made-up business. Photographs are illustrations made for this sample by <a href="index.html">Bale Studios</a>.</p>
+  <a href="#main">Back to the top</a>
+</footer>
+<script src="cine.js"></script>
+</body>
+</html>

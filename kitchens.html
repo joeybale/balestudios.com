@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB" class="no-js" data-paint="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hartwell &amp; Rowe, Harrogate: painted kitchens made by hand (sample site)</title>
+<meta name="description" content="A sample Clean website by Bale Studios for a made-up maker of painted kitchens in Harrogate.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#edefe9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine.css">
+<style>
+/* Clean. Concept: a joiner's page. Large Caslon, plaster white, one deep green, and the
+   paint itself as the only thing you can play with. */
+:root{--bg:#edefe9;--bg2:#1f3328;--ink:#16211b;--dim:#4d5a52;--line:rgba(22,33,27,.2);--accent:#8a6631;--on-accent:#fff;
+  --display:"Libre Caslon Display",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--dls:-.01em;--r:3px;--paint:#1f3d2f}
+html[data-paint="blue"]{--paint:#243a52}html[data-paint="clay"]{--paint:#a8553a}html[data-paint="chalk"]{--paint:#d9d6cb}html[data-paint="ochre"]{--paint:#b58a2e}
+.tone{--ink:#eef0e8;--dim:#b9c4ba;--line:rgba(238,240,232,.22);--accent:#d5b071;color:#eef0e8}
+.paint{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);align-items:center}
+.door{aspect-ratio:3/4;max-width:26rem;width:100%;justify-self:center;background:var(--paint);border-radius:3px;position:relative;transition:background-color .7s var(--c-ease);box-shadow:0 40px 60px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.door::before{content:"";position:absolute;inset:13%;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28),inset 0 3px 10px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.12)}
+.door::after{content:"";position:absolute;right:5.5%;top:50%;width:5%;aspect-ratio:1/2.6;border-radius:99px;background:linear-gradient(90deg,#8a6631,#e2c383 45%,#8a6631);box-shadow:0 3px 6px rgba(0,0,0,.4)}
+.paints{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.paints button{width:60px;height:60px;border-radius:50%;border:2px solid transparent;padding:4px;background:none;cursor:pointer;transition:scale .2s var(--c-ease),border-color .2s}
+.paints button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.paints button:hover{scale:1.08}
+.paints button[aria-pressed="true"]{border-color:#eef0e8}
+footer .big{font-size:clamp(2.4rem,11.4vw,12.8rem)}
+.pname{font:400 clamp(1.8rem,3vw,2.6rem)/1.1 var(--display);margin-top:26px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true"><span><b>Hartwell &amp; Rowe</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Clean style. Hartwell &amp; Rowe is a made-up business, so its prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+
+<header class="top" data-hide>
+  <a class="brand" href="#main">Hartwell &amp; Rowe</a>
+  <ul>
+    <li><a href="#doors">Doors</a></li>
+    <li><a href="#paint">Paint</a></li>
+    <li><a href="#made">How it's made</a></li>
+    <li><a href="#visit">Showroom</a></li>
+  </ul>
+  <a class="btn" href="#visit" data-magnet>Book a design visit</a>
+</header>
+
+<main id="main">
+  <section class="hero2">
+    <div>
+      <h1 data-lines>Painted kitchens, drawn and made in Harrogate.</h1>
+      <p class="lead">Every kitchen starts as a drawing at your table and is built by hand in our workshop off Skipton Road. The joiners who make it are the ones who fit it.</p>
+      <div class="row">
+        <a class="btn" href="#visit" data-magnet>Book a design visit</a>
+        <a class="btn btn--line" href="#doors">See the door styles</a>
+      </div>
+    </div>
+    <figure class="frame" data-reveal><img src="img/k-hero.jpg" alt="A tall green painted larder cupboard and cabinets with an oak worktop beside a sash window" fetchpriority="high"></figure>
+  </section>
+
+  <dl class="stats">
+    <div><dt>31 years</dt><dd>making kitchens in the same workshop</dd></div>
+    <div><dt>4 joiners</dt><dd>who build your kitchen and then fit it</dd></div>
+    <div><dt>12 a year</dt><dd>so each one gets the time it needs</dd></div>
+  </dl>
+
+  <section id="doors" style="padding-top:0">
+    <div class="head"><h2 data-lines>Three door styles, in any colour you like.</h2><p class="lead">All three are made from tulipwood and oak in our own workshop, then hand-painted in two coats once they're fitted, so every edge is sealed.</p></div>
+    <div class="grid3">
+      <div class="card"><figure class="frame" data-reveal><img src="img/k-shaker.jpg" alt="A green shaker door with a recessed panel, close up" loading="lazy"></figure><h3>Shaker <b>from £24,000</b></h3><p>A framed door with a recessed panel. It suits old houses and new ones equally.</p></div>
+      <div class="card"><figure class="frame" data-reveal><img src="img/k-slab.jpg" alt="Flat oak drawer fronts with a routed finger pull" loading="lazy"></figure><h3>Slab <b>from £27,000</b></h3><p>Flat oak fronts with a routed finger pull at the top. No handles, nothing to catch.</p></div>
+      <div class="card"><figure class="frame" data-reveal><img src="img/k-fluted.jpg" alt="Chalk white fluted doors with a brass pull" loading="lazy"></figure><h3>Fluted <b>from £31,000</b></h3><p>Vertical grooves cut into each door. It catches the light and looks best on an island.</p></div>
+    </div>
+  </section>
+
+  <section class="tone paint" id="paint">
+    <div class="door" role="img" aria-label="A shaker door shown in the paint colour you choose"></div>
+    <div>
+      <h2 data-lines>Choose the paint before you choose anything else.</h2>
+      <p class="lead">We mix to any colour, but these five are the ones people come back to. Pick one to see it on a door.</p>
+      <p class="pname" data-swap="paint" data-green="Nidd Green" data-blue="Harbour Blue" data-clay="Brick Clay" data-chalk="Dales Chalk" data-ochre="Stray Ochre">Nidd Green</p>
+      <div class="paints" role="group" aria-label="Paint colour">
+        <button data-switch="paint" data-value="green" aria-pressed="true" aria-label="Nidd Green"><i style="background:#1f3d2f"></i></button>
+        <button data-switch="paint" data-value="blue" aria-pressed="false" aria-label="Harbour Blue"><i style="background:#243a52"></i></button>
+        <button data-switch="paint" data-value="clay" aria-pressed="false" aria-label="Brick Clay"><i style="background:#a8553a"></i></button>
+        <button data-switch="paint" data-value="chalk" aria-pressed="false" aria-label="Dales Chalk"><i style="background:#d9d6cb"></i></button>
+        <button data-switch="paint" data-value="ochre" aria-pressed="false" aria-label="Stray Ochre"><i style="background:#b58a2e"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="made">
+    <div class="head"><h2 data-lines>How a kitchen gets made.</h2><p class="lead">Most kitchens take about four months from the first visit to the day you cook in it. You can see yours in the workshop before it's painted.</p></div>
+    <ol class="steps">
+      <li><h3>Design visit</h3><p>We come to you, measure the room and talk through how you cook and who uses the kitchen.</p><small>Free, about 90 minutes</small></li>
+      <li><h3>Drawings</h3><p>Scale plans and elevations like the ones on our wall, changed until every drawer is where you want it.</p><small>2 to 3 weeks</small></li>
+      <li><h3>Workshop</h3><p>Each cupboard is cut, jointed and finished by hand. Come and see it before it leaves.</p><small>8 to 10 weeks</small></li>
+      <li><h3>Fitting and painting</h3><p>Our own joiners fit it, then the painter finishes it in your chosen colour.</p><small>1 to 2 weeks</small></li>
+    </ol>
+    <figure class="frame wide" data-reveal><img src="img/k-workshop.jpg" alt="The workshop: unpainted cabinet frames on a bench among shavings" loading="lazy"></figure>
+  </section>
+
+  <section class="full" id="visit">
+    <figure class="frame"><img src="img/kitchen-painted.jpg" alt="A finished green painted kitchen with an oak worktop and a butler sink" loading="lazy"></figure>
+    <h2 data-lines>Visit the showroom on Station Parade.</h2>
+    <p>Open the drawers, feel the finishes and see the three door styles side by side. Tuesday to Friday 9.30 to 5, Saturday 10 to 4.</p>
+    <a class="btn" href="mailto:hello@hartwellandrowe.example?subject=Design%20visit" data-magnet>Email to book a design visit</a>
+    <address>Station Parade, Harrogate. hello@hartwellandrowe.example</address>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Hartwell &amp; Rowe</p>
+  <div><span>Hartwell &amp; Rowe, Harrogate</span><span>A made-up business. Photographs are illustrations made for this sample by <a href="index.html">Bale Studios</a>.</span></div>
+</footer>
+<script src="cine.js"></script>
+</body>
+</html>

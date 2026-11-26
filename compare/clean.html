@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tor & Track, Devon: private coaching for young athletes and adults</title>
+<meta name="description" content="A sample website by Bale Studios for a made-up athletic development coach in Devon. Speed, strength, power and injury prevention for young athletes and adults. Private sessions £35.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f6f2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Clean: the coach's training card. Plain paper, one red, type doing the work, every fact
+   a buyer needs (who, what, how, how much, how to book) on the first read. */
+:root{--paper:#f7f6f2;--card:#fff;--ink:#121412;--dim:#555a55;--line:#dcdad3;--red:#b23a26;--red-dark:#8f2c1b;--tint:#f1e4df;
+  --font:"Schibsted Grotesk",system-ui,sans-serif;--pad:clamp(20px,4.4vw,72px);--max:1240px;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--font);overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{list-style:none;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;z-index:120;background:#fff;color:#111;padding:10px 14px;transform:translateY(-300%)}.skip:focus{transform:none}
+.draft{background:var(--ink);color:#e9e7e1;font-size:.8125rem;line-height:1.4;padding:9px var(--pad);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center}
+.draft nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.draft nav a{padding:6px 10px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.draft nav a[aria-current]{background:#e9e7e1;color:var(--ink)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(2.2rem,4.4vw,3.6rem);max-width:16ch}
+.kicker{display:inline-block;font:700 .8125rem/1 var(--font);text-transform:uppercase;letter-spacing:.12em;color:var(--red);margin-bottom:16px}
+.lead{color:var(--dim);font-size:1.125rem;max-width:34rem;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 1rem/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn--line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn svg{width:14px;height:14px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,246,242,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:1.0625rem;text-decoration:none;min-height:44px;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.top ul{display:flex;gap:28px;font-weight:500;font-size:.9375rem}
+.top ul a{text-decoration:none;padding:12px 0;color:var(--dim);transition:color .2s var(--ease)}
+.top ul a:hover{color:var(--ink)}
+.top .btn{min-height:44px;padding:0 18px;font-size:.9375rem}
+
+/* hero */
+.hero{padding:clamp(48px,6vw,88px) 0 clamp(64px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,6.2vw,5.6rem)}
+.hero h1 span{color:var(--red)}
+.hero p{font-size:1.1875rem;color:var(--dim);max-width:31rem;margin:22px 0 30px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-weight:600;font-size:.9375rem}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.tag{position:absolute;left:18px;bottom:18px;background:var(--card);border-radius:14px;padding:14px 18px;box-shadow:0 14px 34px -14px rgba(0,0,0,.4);display:grid;gap:2px}
+.tag b{font-size:1.9rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.tag span{font-size:.875rem;color:var(--dim)}
+
+section{padding:clamp(72px,9vw,130px) 0}
+.alt{background:var(--card);border-block:1px solid var(--line)}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);margin-top:clamp(36px,5vw,56px)}
+.who article{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.who article:hover{transform:translateY(-2px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.who figure{aspect-ratio:16/10;overflow:hidden}
+.who img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.who article:hover img{transform:scale(1.03)}
+.who div{padding:clamp(22px,2.6vw,34px)}
+.who h3{font-size:1.625rem;font-weight:800;letter-spacing:-.025em}
+.who p{color:var(--dim);margin:10px 0 18px}
+.who li{padding:10px 0;border-top:1px solid var(--line);font-weight:500}
+
+/* train */
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,56px);border-top:2px solid var(--ink)}
+.grid6 li{padding:28px 26px 32px;border-bottom:1px solid var(--line)}
+.grid6 li:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.grid6 .n{font-weight:700;font-size:.875rem;color:var(--red);font-variant-numeric:tabular-nums}
+.grid6 h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 8px}
+.grid6 p{color:var(--dim)}
+
+/* session */
+.session{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.session figure{border-radius:18px;overflow:hidden;aspect-ratio:3/2}
+.session img{width:100%;height:100%;object-fit:cover}
+.steps{counter-reset:s;margin-top:30px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--tint);color:var(--red-dark);display:grid;place-items:center;font-weight:800}
+.steps h3{font-size:1.125rem;font-weight:700}
+.steps p{color:var(--dim)}
+
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:clamp(32px,5vw,80px);align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(26px,3vw,40px);box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}
+.card .k{font-weight:700;font-size:.8125rem;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+.card .amt{font-size:clamp(4.6rem,8vw,6.4rem);font-weight:900;letter-spacing:-.05em;line-height:1;margin:8px 0 4px}
+.card .per{color:var(--dim)}
+.card ul{margin:22px 0 26px}
+.card li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.card li::before{content:"";flex:none;width:14px;height:8px;margin-top:.5em;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+.card .btn{width:100%}
+
+/* book */
+.book{background:var(--ink);color:#f2f0ea}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.book .lead{color:#b9b6ae}
+.book h2 span{color:#ff8a6b}
+.book ol{display:grid;gap:0;margin-top:8px}
+.book ol li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px 0;border-top:1px solid rgba(242,240,234,.16)}
+.book ol b{color:#ff8a6b;font-variant-numeric:tabular-nums}
+.book address{font-style:normal;margin-top:20px;color:#b9b6ae}
+
+footer{padding:28px 0;font-size:.9375rem;color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
+
+@media (max-width:960px){
+  .top ul{display:none}
+  .hero .wrap,.session,.price,.book .wrap{grid-template-columns:1fr}
+  .hero figure{aspect-ratio:4/3}
+  .grid6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid6 li,.grid6 li:not(:nth-child(3n+1)){padding:24px 20px 26px;border-left:0}
+  .grid6 li:nth-child(2n){border-left:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .draft{flex-direction:column;align-items:flex-start}
+  .who{grid-template-columns:1fr}
+  .grid6{grid-template-columns:1fr}
+  .grid6 li:nth-child(2n){border-left:0}
+  .hero .btn{width:100%}
+}
+@media (max-width:400px){.brand span{display:none}.top .btn{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="draft"><span>A sample website by Bale Studios: one made-up business built in both styles, so you can compare them. Its prices and details are invented.</span><nav aria-label="Style"><span>Compare:</span><a href="index.html">Cinematic</a><a href="clean.html" aria-current="page">Clean</a><a href="../index.html">Back to Bale Studios</a></nav></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#b23a26"/><path d="M9 9h16v3.4h-6.3V25h-3.4V12.4H9z" fill="#fff"/></svg><span>Tor &amp; Track</span></a>
+    <ul>
+      <li><a href="#who">Who it's for</a></li>
+      <li><a href="#train">What we train</a></li>
+      <li><a href="#session">Sessions</a></li>
+      <li><a href="#price">Price</a></li>
+    </ul>
+    <a class="btn" href="#book">Book</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="padding-top:clamp(48px,6vw,88px)">
+    <div class="wrap">
+      <div>
+        <h1>Faster, stronger, <span>harder to injure.</span></h1>
+        <p>Athletic development coaching in Devon, for young athletes and adults. Speed, strength, power and movement, planned around your sport.</p>
+        <div class="row">
+          <a class="btn" href="#book">Book a private session <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h8M7 3l4 4-4 4"/></svg></a>
+          <a class="btn btn--line" href="#session">How a session works</a>
+        </div>
+        <ul class="facts">
+          <li>£35 a private session</li>
+          <li>Young athletes and adults</li>
+          <li>Any sport</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="img/tt-sprint.jpg" alt="A teenage athlete driving out of a sprint start on a running track at sunrise" fetchpriority="high">
+        <div class="tag"><b>£35</b><span>one athlete, one coach</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="alt" id="who">
+    <div class="wrap">
+      <h2>Coaching for young athletes and adults.</h2>
+      <p class="lead">One coach runs every session and plans it around the athlete in front of them.</p>
+      <div class="who">
+        <article>
+          <figure><img src="img/tt-agility.jpg" alt="A teenage footballer running quick feet through an agility ladder" loading="lazy"></figure>
+          <div>
+            <h3>Young athletes</h3>
+            <p>School and club players who want to be quicker and stronger, and learn to move well while they're still growing.</p>
+            <ul><li>Sprint technique and acceleration</li><li>Jumping and landing safely</li><li>Learning to lift with good form</li></ul>
+          </div>
+        </article>
+        <article>
+          <figure><img src="img/tt-lift.jpg" alt="An adult woman squatting a loaded barbell in a rack" loading="lazy" style="object-position:50% 35%"></figure>
+          <div>
+            <h3>Adults</h3>
+            <p>Club players, runners and anyone who trains, who want a stronger, faster body that holds up to their sport.</p>
+            <ul><li>Strength and power for your sport</li><li>Speed and change of direction</li><li>Coming back from niggles and injuries</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="train">
+    <div class="wrap">
+      <h2>Six qualities, trained together.</h2>
+      <p class="lead">Every athlete works on all six. What changes is how much time each one gets.</p>
+      <ol class="grid6">
+        <li><h3>Speed</h3><p>How you start, how you drive, and how you hold top speed.</p></li>
+        <li><h3>Agility</h3><p>Stopping, turning and reacting the way your sport asks for it.</p></li>
+        <li><h3>Strength</h3><p>Squats, hinges, pushes and pulls, loaded to suit your age and history.</p></li>
+        <li><h3>Power</h3><p>Jumps and throws that turn strength into something you use on the pitch.</p></li>
+        <li><h3>Mobility</h3><p>Enough range to get into good positions without forcing them.</p></li>
+        <li><h3>Landing</h3><p>Slowing down and landing well, where most knee and ankle injuries start.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt" id="session">
+    <div class="wrap session">
+      <figure><img src="img/tt-gym.jpg" alt="A small strength and conditioning studio with a squat rack, a turf lane and plyo boxes" loading="lazy"></figure>
+      <div>
+        <h2>What happens in a session.</h2>
+        <ol class="steps">
+          <li><h3>Warm up and move well</h3><p>Mobility and movement prep, so the hard work starts from good positions.</p></li>
+          <li><h3>Speed or agility</h3><p>Starts, sprint mechanics and change of direction, coached rep by rep.</p></li>
+          <li><h3>Strength and power</h3><p>Technique first, then load, jumps and throws when your form is right.</p></li>
+          <li><h3>Notes for the week</h3><p>What went well, what to work on, and a short plan to do on your own.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap price">
+      <div>
+        <h2>One simple price.</h2>
+        <p class="lead">No contracts and no packages to sign up to. Book a session when it suits you.</p>
+      </div>
+      <div class="card">
+        <span class="k">Private session</span>
+        <p class="amt">£35</p>
+        <p class="per">per session, one to one</p>
+        <ul>
+          <li>Coached one to one for the whole session</li>
+          <li>Young athletes and adults, any sport</li>
+          <li>A plan to take away every time</li>
+        </ul>
+        <a class="btn" href="#book">Book a private session</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <div>
+        <h2>Book your <span>first session.</span></h2>
+        <p class="lead">Send a short message and we'll reply to arrange your first session.</p>
+        <div class="row" style="margin-top:28px"><a class="btn" href="mailto:hello@torandtrack.example?subject=Private%20session">Email to book</a></div>
+        <address>Devon. hello@torandtrack.example</address>
+      </div>
+      <div>
+        <p style="font-weight:700;margin-bottom:6px">Put these in your message</p>
+        <ol>
+          <li><b>1</b><span>Who's training, and their age if under 18</span></li>
+          <li><b>2</b><span>The sport they play, and their level</span></li>
+          <li><b>3</b><span>Any injuries we should know about</span></li>
+          <li><b>4</b><span>The days and times that suit you</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--ink)">Tor &amp; Track</b>, Devon</span>
+    <span>A made-up business. Photographs are illustrations made for this sample by <a href="../index.html">Bale Studios</a>.</span>
+  </div>
+</footer>
+</body>
+</html>

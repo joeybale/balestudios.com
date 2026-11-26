@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-GB" class="no-js" data-metal="gold">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurel &amp; Finch, Bath: rings made by hand (sample site)</title>
+<meta name="description" content="A sample Cinematic website by Bale Studios for a made-up jeweller's workshop in Bath.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f0ea">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine-core.css">
+<style>
+/* Concept: the ring is the page. One ring stands in front of the name of its metal, and
+   the metal you pick follows you down the page: the price list, the size guide drawn
+   in that metal, and the bench where it is made. */
+:root{
+  --bg:#f3f0ea; --paper:#faf8f3; --dark:#15120e; --ink:#17140f; --dim:#5a544a; --line:rgba(23,20,15,.18); --pale:#e2dcd0;
+  --accent:#8a6417; --metal:#d9a93f; --metal-deep:#8a6417;
+  --display:"Barlow Condensed",Impact,sans-serif; --body:"DM Sans",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  --pad:clamp(20px,4.4vw,72px); --ease:cubic-bezier(.2,.8,.2,1); --word:33vw;
+  --c-bg:var(--bg); --c-ink:var(--ink); --c-accent:var(--accent); --c-on-accent:#fff; --c-display:var(--display);
+}
+html[data-metal="platinum"]{--word:19.5vw;--metal:#c9ccd2;--metal-deep:#5d636c}
+html[data-metal="rose"]{--word:28vw;--metal:#dc9a80;--metal-deep:#94503a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{list-style:none;padding:0}
+img,video,svg{display:block}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;z-index:120;background:#fff;color:#111;padding:10px 14px;transform:translateY(-300%)}.skip:focus{transform:none}
+.sample{position:relative;z-index:30;background:var(--dark);color:#e8e2d6;font-size:.8125rem;line-height:1.4;padding:9px var(--pad);display:flex;gap:16px;justify-content:space-between;align-items:center}
+.sample a{white-space:nowrap}
+h1,h2{font:800 1rem/.88 var(--display);text-transform:uppercase;letter-spacing:-.005em}
+h1 i,h2 i{font-family:var(--serif);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.02em;font-size:1.04em}
+h2{font-size:clamp(2.8rem,6vw,5.8rem)}
+.lead{max-width:30rem;color:var(--dim);margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:54px;padding:0 26px;border-radius:999px;font:600 .8125rem/1 var(--body);text-transform:uppercase;letter-spacing:.08em;text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:background-color .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:active{transform:scale(.98)}
+.btn svg{width:13px;height:13px}
+
+/* header */
+.top{position:absolute;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px var(--pad)}
+.brand{font:800 1.25rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.top ul{display:flex;gap:30px;text-transform:uppercase;font-size:.8125rem;letter-spacing:.08em}
+.top ul a{text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 80%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+.top ul a:hover{background-size:100% 1px}
+.top .btn{min-height:44px;padding:0 20px}
+
+/* hero: the metal's name, the ring in front of it */
+.hero{position:relative;min-height:calc(100svh - 38px);display:grid;align-content:end;overflow:hidden;isolation:isolate}
+.word{position:absolute;z-index:0;right:calc(var(--pad) * .6);top:50%;transform:translateY(-54%);font:800 var(--word)/.8 var(--display);text-transform:uppercase;color:var(--pale);user-select:none;white-space:nowrap}
+.ring{position:absolute;z-index:1;right:max(3vw,calc(50% - 44rem));top:52%;width:min(84svh,56vw);aspect-ratio:1;transform:translateY(-50%)}
+.ring::before{translate:calc(var(--px,0) * 10px) 0;transition:translate .9s cubic-bezier(.2,.8,.2,1);content:"";position:absolute;left:30%;right:30%;bottom:12%;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,12,.42),transparent);filter:blur(12px)}
+.ring img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;scale:.96;transform:perspective(1400px) translate(calc(var(--px,0) * 18px),calc(var(--py,0) * 14px)) rotateY(calc(var(--px,0) * 14deg)) rotateX(calc(var(--py,0) * -10deg)) rotate(calc(var(--px,0) * 3deg));transition:opacity .7s var(--ease),scale 1.1s var(--ease),transform .9s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 30px rgba(40,30,12,.18))}
+html[data-metal="gold"] [data-is="gold"],html[data-metal="platinum"] [data-is="platinum"],html[data-metal="rose"] [data-is="rose"]{opacity:1;scale:1}
+.hero__body{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,34rem) 1fr;align-items:end;gap:24px;padding:120px var(--pad) clamp(22px,3.4vw,48px)}
+.hero h1{font-size:clamp(3.4rem,7.6vw,8rem);max-width:7em}
+.hero__body>div>p{max-width:23rem;margin:18px 0 24px;color:var(--dim)}
+.metals{justify-self:end;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(243,240,234,.82);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.metals button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 .875rem/1 var(--body);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.metals button i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.metals button:hover{background:rgba(23,20,15,.06)}
+.metals button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){
+  .word{opacity:0;letter-spacing:.1em;transition:opacity 1.2s var(--ease) .2s,letter-spacing 1.6s var(--ease) .2s}
+  .is-ready .word{opacity:1;letter-spacing:-.01em}
+  .hero h1,.hero__body>div>p,.hero__body .btn,.metals{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}
+  .is-ready .hero h1,.is-ready .hero__body>div>p,.is-ready .hero__body .btn,.is-ready .metals{opacity:1;transform:none}
+  .is-ready .hero__body>div>p{transition-delay:.55s}.is-ready .hero__body .btn{transition-delay:.65s}.is-ready .metals{transition-delay:.75s}
+}
+.is-still .word{opacity:1;letter-spacing:-.01em}
+.is-still .hero h1,.is-still .hero__body>div>p,.is-still .hero__body .btn,.is-still .metals{opacity:1;transform:none}
+
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main>section{padding:clamp(84px,10vw,150px) var(--pad)}
+
+/* the price list: a card from the counter, beside the bands */
+.list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,90px);align-items:center}
+.list figure{aspect-ratio:4/5;overflow:hidden;border-radius:2px}
+.list figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.list figure:hover img{transform:scale(1.03)}
+.prices{margin-top:36px;border-top:1px solid var(--ink)}
+.prices li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.prices h3{font:400 clamp(1.6rem,2.4vw,2.1rem)/1.1 var(--serif);font-style:italic}
+.prices b{font:800 1.5rem/1 var(--display);align-self:baseline;font-variant-numeric:tabular-nums;color:var(--metal-deep);transition:color .5s var(--ease)}
+.prices p{grid-column:1/-1;color:var(--dim);max-width:30rem;font-size:.9688rem}
+.prices small{display:block;font:500 .75rem/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--dim);text-align:right;margin-top:4px}
+
+/* the size guide: the ring drawn in the chosen metal */
+.sizes{background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:center}
+.gauge{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center;display:grid;place-items:center}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.gauge svg{position:absolute;inset:0}
+.gauge__band{position:absolute;inset:6%;scale:var(--band,1);transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.gauge__band img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s var(--ease)}
+html[data-metal="gold"] .gauge__band [data-is="gold"],html[data-metal="platinum"] .gauge__band [data-is="platinum"],html[data-metal="rose"] .gauge__band [data-is="rose"]{opacity:1}
+.gauge .tick{stroke:var(--ink);stroke-width:1}
+.gauge text{font:500 13px var(--body);fill:var(--dim)}
+.gauge__read{position:absolute;text-align:center;z-index:1}
+.gauge__read b{display:block;font:800 clamp(4rem,9vw,7rem)/.85 var(--display)}
+.gauge__read span{font:400 1.25rem/1.2 var(--serif);font-style:italic;color:var(--dim)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 14px}
+.picker button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;font:600 1rem/1 var(--body);color:var(--ink);cursor:pointer;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.picker button:hover{border-color:var(--ink)}
+.picker button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.note{font-size:.9375rem;color:var(--dim);max-width:28rem}
+
+/* the making: a contact strip, four frames of different heights on one baseline */
+.weeks__head{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.strip{display:grid;grid-template-columns:1fr 1.25fr 1fr 1.2fr;gap:clamp(12px,1.6vw,24px);align-items:end}
+.strip figure{overflow:hidden;border-radius:2px}
+.strip li:nth-child(1) figure{aspect-ratio:4/5}
+.strip li:nth-child(2) figure{aspect-ratio:1}
+.strip li:nth-child(3) figure{aspect-ratio:3/4}
+.strip li:nth-child(4) figure{aspect-ratio:4/5}
+.strip img,.strip video{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.strip figure:hover img{transform:scale(1.03)}
+.strip .wk{display:block;font:500 .75rem/1 var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:18px 0 8px}
+.strip h3{font:400 2rem/1 var(--serif);font-style:italic}
+.strip p{color:var(--dim);font-size:.9375rem;margin-top:8px}
+
+/* the bench: dark, the torch film large */
+.bench{background:var(--dark);color:#f3f0ea;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.bench .lead{color:#b9b1a2}
+.bench figure{overflow:hidden;border-radius:2px}
+.bench__film{aspect-ratio:4/3}
+.bench__film video{width:100%;height:100%;object-fit:cover}
+.bench__side{display:grid;gap:clamp(28px,4vw,48px)}
+.bench__side figure{aspect-ratio:3/2}
+.bench__side img{width:100%;height:100%;object-fit:cover}
+.bench h2 i{color:#e7c676}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid rgba(243,240,234,.2);padding-top:22px}
+.facts b{display:block;font:800 2.6rem/1 var(--display);color:#e7c676}
+.facts span{font-size:.875rem;color:#b9b1a2}
+
+/* visit: the window, and a card with the hours */
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0!important;min-height:80svh}
+.visit figure{position:relative;min-height:520px}
+.visit figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visit__copy{padding:clamp(56px,7vw,110px) var(--pad);display:grid;align-content:center}
+.hours{margin:30px 0 32px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;max-width:24rem}
+.hours dt{font:400 1.25rem/1.2 var(--serif);font-style:italic}
+.hours dd{text-align:right;font-variant-numeric:tabular-nums;align-self:center}
+.visit address{font-style:normal;margin-top:22px;color:var(--dim)}
+
+footer{background:var(--dark);color:#b9b1a2;padding:36px var(--pad);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;font-size:.9375rem}
+footer .brand{color:#f3f0ea}
+
+@media (max-width:1000px){
+  .top ul{display:none}
+  .list,.sizes,.bench,.visit{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px;align-items:start}
+  .visit figure{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:900px){
+  .hero{align-content:start}
+  .word{top:clamp(190px,44vw,330px);right:auto;left:50%;transform:translateX(-50%);--word:44vw}
+  html[data-metal="platinum"] .word{--word:26vw}
+  html[data-metal="rose"] .word{--word:37vw}
+  .ring{position:relative;right:auto;top:auto;transform:none;width:min(92%,58svh);margin:96px auto 0}
+  .hero__body{grid-template-columns:1fr;padding-top:10px}
+  .metals{justify-self:start}
+}
+@media (max-width:640px){
+  .sample{flex-direction:column;align-items:flex-start;gap:4px}
+  .strip{grid-template-columns:1fr}
+  .strip li figure{aspect-ratio:4/3!important}
+  .hero__body .btn{width:100%;justify-content:space-between}
+}
+@media (max-width:360px){.top{padding-inline:16px;gap:10px}.brand{font-size:1.05rem}.top .btn{padding:0 14px;font-size:.75rem}.metals button{padding:0 11px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true"><span><b style="font-weight:800;text-transform:uppercase;letter-spacing:.04em">Aurel &amp; Finch</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Cinematic style. Aurel &amp; Finch is a made-up business, so its prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+
+<main id="main">
+  <section class="hero" style="padding:0">
+    <header class="top">
+      <a class="brand" href="#main">Aurel &amp; Finch</a>
+      <ul>
+        <li><a href="#rings">Rings</a></li>
+        <li><a href="#size">Your size</a></li>
+        <li><a href="#making">The making</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+      <a class="btn" href="#visit">Book a visit</a>
+    </header>
+    <div class="word" aria-hidden="true" data-swap="metal" data-gold="Gold" data-platinum="Platinum" data-rose="Rose">Gold</div>
+    <div class="ring">
+      <img data-is="gold" src="img/ring-gold.png" alt="A yellow gold solitaire ring with a round diamond" fetchpriority="high">
+      <img data-is="platinum" src="img/ring-platinum.png" alt="The same ring in platinum">
+      <img data-is="rose" src="img/ring-rose.png" alt="The same ring in rose gold">
+    </div>
+    <div class="hero__body">
+      <div>
+        <h1>Rings made <i>by hand</i> in Bath.</h1>
+        <p>Two goldsmiths, one bench, about forty rings a year. Each one is drawn, cast and set in our workshop on Walcot Street.</p>
+        <a class="btn" href="#visit">Book a bench visit <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a>
+      </div>
+      <div class="metals" role="group" aria-label="Metal">
+        <button data-switch="metal" data-value="gold" aria-pressed="true"><i style="background:#e2b54d"></i>Gold</button>
+        <button data-switch="metal" data-value="platinum" aria-pressed="false"><i style="background:#dcdde0"></i>Platinum</button>
+        <button data-switch="metal" data-value="rose" aria-pressed="false"><i style="background:#e3a189"></i>Rose</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="list" id="rings">
+    <figure><img src="img/jewel-bands.jpg" alt="Three plain wedding bands in yellow gold, platinum and rose gold on linen" loading="lazy" style="object-position:40% 50%"></figure>
+    <div>
+      <h2>Three things we make, <i>and nothing else.</i></h2>
+      <p class="lead">We keep the list short so every piece gets a week at the bench. Prices follow the metal you picked at the top.</p>
+      <ul class="prices">
+        <li><h3>Engagement rings</h3><div><b data-swap="metal" data-gold="£1,900" data-platinum="£2,300" data-rose="£1,900">£1,900</b><small>from</small></div><p>One stone, chosen with you from three we source for your budget.</p></li>
+        <li><h3>Wedding bands</h3><div><b data-swap="metal" data-gold="£640" data-platinum="£820" data-rose="£640">£640</b><small>from</small></div><p>Court, flat or D-shaped, 2 to 6 mm, shaped to sit against the engagement ring.</p></li>
+        <li><h3>Remodelling</h3><div><b data-swap="metal" data-gold="£450" data-platinum="£560" data-rose="£450">£450</b><small>from</small></div><p>An inherited ring taken apart and remade around its own stones and metal.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sizes" id="size">
+    <div class="gauge" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <g id="ticks"></g>
+      </svg>
+      <div class="gauge__band">
+        <img data-is="gold" src="img/band-gold.webp" alt="" loading="lazy" width="1000" height="1000">
+        <img data-is="platinum" src="img/band-platinum.webp" alt="" loading="lazy" width="1000" height="1000">
+        <img data-is="rose" src="img/band-rose.webp" alt="" loading="lazy" width="1000" height="1000">
+      </div>
+      <div class="gauge__read"><b id="sz">N</b><span id="mm">17.3 mm across</span></div>
+    </div>
+    <div>
+      <h2>Find your size <i>before you visit.</i></h2>
+      <p class="lead">UK ring sizes run by letter. Pick yours and the ring is drawn in your metal at its inside width.</p>
+      <div class="picker" role="group" aria-label="UK ring size">
+        <button data-size="J" data-mm="15.7" aria-pressed="false">J</button>
+        <button data-size="K" data-mm="16.1" aria-pressed="false">K</button>
+        <button data-size="L" data-mm="16.5" aria-pressed="false">L</button>
+        <button data-size="M" data-mm="16.9" aria-pressed="false">M</button>
+        <button data-size="N" data-mm="17.3" aria-pressed="true">N</button>
+        <button data-size="O" data-mm="17.7" aria-pressed="false">O</button>
+        <button data-size="P" data-mm="18.2" aria-pressed="false">P</button>
+        <button data-size="Q" data-mm="18.6" aria-pressed="false">Q</button>
+      </div>
+      <p class="note" aria-live="polite">Not sure? We measure you at the bench, and resizing in the first year is free.</p>
+    </div>
+  </section>
+
+  <section id="making">
+    <div class="weeks__head">
+      <h2>Six weeks, <i>four visits.</i></h2>
+      <p class="lead">You see the ring at every stage, and nothing is cast until you have worn it in wax.</p>
+    </div>
+    <ol class="strip">
+      <li><figure><img src="img/jewel-workshop.jpg" alt="The workshop: two benches under a tall Georgian window" loading="lazy"></figure><span class="wk">Week 1</span><h3>Talk</h3><p>An hour at the bench with tea. We look at stones and metals and agree a budget.</p></li>
+      <li><figure><img src="img/jewel-drawings.jpg" alt="Pencil drawings of rings with loose diamonds and a gauge" loading="lazy"></figure><span class="wk">Week 2</span><h3>Draw</h3><p>Three pencil drawings at actual size. You pick one, or parts of each.</p></li>
+      <li><figure><img src="img/jewel-wax.jpg" alt="A ring carved in green wax on the bench peg" loading="lazy"></figure><span class="wk">Week 3</span><h3>Wax</h3><p>We carve the ring in wax for you to wear for an afternoon.</p></li>
+      <li><figure><img src="img/jewel-bench.jpg" alt="A goldsmith's bench from above with files, a mandrel and gold filings" loading="lazy"></figure><span class="wk">Weeks 4 to 6</span><h3>Make</h3><p>Casting, setting and polishing, then hallmarking at the Assay Office.</p></li>
+    </ol>
+  </section>
+
+  <section class="bench">
+    <figure class="bench__film"><video src="img/jewel-torch.mp4" poster="img/jewel-torch.jpg" muted playsinline loop preload="none" data-loop data-inview aria-label="A gold ring being soldered with a fine blue flame"></video></figure>
+    <div class="bench__side">
+      <div>
+        <h2>Made under <i>a very small flame.</i></h2>
+        <p class="lead">The same tools goldsmiths used two hundred years ago. Every filing is swept up and melted down again.</p>
+      </div>
+      <dl class="facts">
+        <div><dt class="visually-hidden">Rings a year</dt><dd><b>40</b><span>rings a year, no more</span></dd></div>
+        <div><dt class="visually-hidden">Goldsmiths</dt><dd><b>2</b><span>goldsmiths, one bench</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <figure><img src="img/jewel-workshop.jpg" alt="The workshop under its tall window" loading="lazy" style="object-position:30% 50%"></figure>
+    <div class="visit__copy">
+      <h2>Come to <i>the bench.</i></h2>
+      <p class="lead">Visits are by appointment, so you get the bench to yourself.</p>
+      <dl class="hours">
+        <dt>Tuesday to Friday</dt><dd>10.00 – 17.00</dd>
+        <dt>Saturday</dt><dd>10.00 – 16.00</dd>
+        <dt>Sunday and Monday</dt><dd>Closed</dd>
+      </dl>
+      <div><a class="btn" href="mailto:bench@aurelandfinch.example?subject=Bench%20visit">Email to book a visit <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></div>
+      <address>Walcot Street, Bath. bench@aurelandfinch.example</address>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand">Aurel &amp; Finch</span>
+  <span>A made-up business. Photographs are illustrations made for this sample by <a href="index.html">Bale Studios</a>.</span>
+</footer>
+<script src="cine.js"></script>
+<script>
+/* hero: the ring turns towards the pointer */
+(function () {
+  var hero = document.querySelector('.hero'), ring = document.querySelector('.ring');
+  if (!hero || !ring || !matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) return;
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    ring.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    ring.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', function () { ring.style.setProperty('--px', 0); ring.style.setProperty('--py', 0); });
+})();
+/* size guide: scale the drawn band to the chosen inside width (J 15.7 mm to Q 18.6 mm) */
+(function () {
+  var gauge = document.querySelector('.gauge'), sz = document.getElementById('sz'), mm = document.getElementById('mm');
+  var ticks = document.getElementById('ticks'), ns = 'http://www.w3.org/2000/svg';
+  for (var i = 0; i < 60; i++) {
+    var a = i / 60 * Math.PI * 2, long = i % 5 === 0, r1 = 182, r2 = long ? 168 : 175, l = document.createElementNS(ns, 'line');
+    l.setAttribute('class', 'tick'); l.setAttribute('x1', 200 + r1 * Math.cos(a)); l.setAttribute('y1', 200 + r1 * Math.sin(a));
+    l.setAttribute('x2', 200 + r2 * Math.cos(a)); l.setAttribute('y2', 200 + r2 * Math.sin(a)); if (!long) l.setAttribute('opacity', '.4'); ticks.appendChild(l);
+  }
+  function set(b) {
+    var d = parseFloat(b.getAttribute('data-mm'));
+    gauge.style.setProperty('--band', String(1 + (d - 17.3) * .07));
+    sz.textContent = b.getAttribute('data-size'); mm.textContent = d.toFixed(1) + ' mm across';
+    document.querySelectorAll('[data-size]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+  }
+  document.querySelectorAll('[data-size]').forEach(function (b) { b.addEventListener('click', function () { set(b); }); });
+})();
+</script>
+</body>
+</html>

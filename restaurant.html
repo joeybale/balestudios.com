@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren, Marlow: a neighbourhood restaurant with a weekly menu (sample site)</title>
+<meta name="description" content="A sample Clean website by Bale Studios for a made-up neighbourhood restaurant in Marlow.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#38432b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine.css">
+<style>
+/* Clean. Concept: the menu is the website. A four-letter name set as large as the screen
+   allows, one table photographed from above, and this week's menu as the main event. */
+:root{--bg:#f1eee3;--bg2:#38432b;--ink:#1f2318;--dim:#555b4b;--line:rgba(31,35,24,.2);--accent:#b53a24;--on-accent:#fff;
+  --display:"Young Serif",Georgia,serif;--body:"Work Sans",system-ui,sans-serif;--dls:-.02em;--r:8px;--top-ink:#f1eee3}
+.top .btn{background:#c9452e;color:#fff}
+.top:not(.is-stuck) .brand{color:#f1d68a}
+.wren{position:relative;background:var(--bg2);color:#f1eee3;min-height:calc(100svh - 38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(20px,4vw,60px);align-items:center;padding:clamp(110px,15vh,160px) var(--pad) clamp(40px,6vw,80px)!important;overflow:hidden}
+.wren h1{font-size:clamp(6rem,23vw,25rem);line-height:.8;color:#f1d68a;position:relative;z-index:2;margin-left:-.04em;text-shadow:0 6px 40px rgba(30,36,22,.5)}
+.wren p{font-size:1.25rem;max-width:27rem;margin:34px 0 28px}
+.wren .btn{background:#c9452e;color:#fff}.wren .btn:hover{background:#f1d68a;color:#1f2318}
+.wren .frame{aspect-ratio:6/5;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(calc(1.5deg + var(--tx,0) * 1.5deg));transition:transform .6s var(--c-enter),clip-path 1.2s var(--c-io)}
+.open{font-size:.9375rem;color:#f1d68a;margin-bottom:18px;display:block}
+.tone{--ink:#1f2318;background:#f1d68a}
+.week{color:var(--accent);font-weight:600;margin-top:14px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:clamp(40px,6vw,90px)}
+.trio .frame{aspect-ratio:3/4;border-radius:var(--r)}
+.trio .frame:nth-child(2){margin-top:clamp(20px,4vw,60px)}
+footer .big{font-size:clamp(6rem,30vw,30rem);color:#38432b}
+@media (max-width:900px){.wren{grid-template-columns:1fr;min-height:0}.wren h1{font-size:clamp(6rem,34vw,14rem)}}
+@media (max-width:560px){.trio{grid-template-columns:1fr 1fr}.trio .frame:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true" style="background:#38432b;color:#f1d68a"><span><b>Wren</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Clean style. Wren is a made-up restaurant, so its menu, prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+
+<header class="top" data-hide>
+  <a class="brand" href="#main">Wren</a>
+  <ul>
+    <li><a href="#menu">This week's menu</a></li>
+    <li><a href="#room">Private dining</a></li>
+    <li><a href="#book">Find us</a></li>
+  </ul>
+  <a class="btn" href="#book" data-magnet>Book a table</a>
+</header>
+
+<main id="main">
+  <section class="wren">
+    <div>
+      <span class="open">Open Wednesday to Sunday</span>
+      <h1>Wren</h1>
+      <p>A neighbourhood restaurant on Marlow High Street. A short menu that changes every week, wine from small growers, and a table for you most nights.</p>
+      <a class="btn" href="#book" data-magnet>Book a table</a>
+    </div>
+    <figure class="frame" data-reveal data-tilt><img src="img/wren-table.jpg" alt="A table for two from above: roast squash, braised beef, sourdough and red wine by candlelight" fetchpriority="high"></figure>
+  </section>
+
+  <section id="menu">
+    <div class="head">
+      <div><h2 data-lines>This week's menu.</h2><p class="week">Written on Tuesday, served Wednesday to Sunday</p></div>
+      <p class="lead">Everything changes with what the farms near Henley send us. Ask about anything you can't eat and the kitchen will change it.</p>
+    </div>
+    <div class="menu">
+      <section><h3>To start</h3><ul>
+        <li><b>Sourdough and cultured butter</b><span>Baked here every morning</span><em>£5</em></li>
+        <li><b>Roast squash, brown butter, sage</b><span>With crisp chickpeas and lemon</span><em>£9</em></li>
+        <li><b>Cured trout, beetroot, horseradish</b><span>From a farm on the Test</span><em>£11</em></li>
+      </ul></section>
+      <section><h3>Mains</h3><ul>
+        <li><b>Braised beef shin, mash, gremolata</b><span>Slow-cooked for eight hours</span><em>£24</em></li>
+        <li><b>Hake, mussels, leeks, cider sauce</b><span>Fish from the south coast</span><em>£23</em></li>
+        <li><b>Mushroom and barley risotto</b><span>Hazelnuts and aged Berkswell</span><em>£18</em></li>
+      </ul></section>
+      <section><h3>Pudding</h3><ul>
+        <li><b>Brown butter tart, crème fraîche</b><span>Warm from the oven</span><em>£8</em></li>
+        <li><b>Poached pear, ginger, vanilla ice cream</b><span>Pears from a garden in Bisham</span><em>£8</em></li>
+      </ul></section>
+    </div>
+    <div class="trio">
+      <figure class="frame" data-reveal><img src="img/w-squash.jpg" alt="Roast squash with chickpeas and sage on a stoneware plate" loading="lazy"></figure>
+      <figure class="frame" data-reveal><img src="img/w-bread.jpg" alt="A dark sourdough loaf on a board with a dish of butter" loading="lazy"></figure>
+      <figure class="frame" data-reveal><img src="img/w-trout.jpg" alt="Cured trout with beetroot and horseradish" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="tone split" id="room">
+    <div>
+      <h2 data-lines>The back room, for up to 14.</h2>
+      <p class="lead" style="color:#3d4230">One long table under the skylight, with its own sharing menu chosen with you the week before. Good for birthdays, rehearsal dinners and leaving dos.</p>
+      <a class="btn" href="mailto:hello@wrenmarlow.example?subject=Back%20room" data-magnet style="margin-top:26px">Ask about a date</a>
+    </div>
+    <dl class="facts" style="--dim:#3d4230;--line:rgba(31,35,24,.3)">
+      <dt>Seats</dt><dd>Up to 14</dd>
+      <dt>Sharing menu</dt><dd>£48 a head</dd>
+      <dt>Available</dt><dd>Wednesday to Sunday</dd>
+      <dt>Deposit to hold the date</dt><dd>£100</dd>
+    </dl>
+  </section>
+
+  <section class="full" id="book">
+    <figure class="frame"><img src="img/wren-room.jpg" alt="The back room: one long oak table set under a skylight" loading="lazy"></figure>
+    <h2 data-lines>Book a table.</h2>
+    <p>We keep a few tables for walk-ins every night. For Friday and Saturday, book ahead. Wednesday and Thursday 5.30 to 10, Friday and Saturday 12 to 11, Sunday 12 to 5.</p>
+    <a class="btn" href="mailto:hello@wrenmarlow.example?subject=Table" data-magnet>Email to book a table</a>
+    <address>High Street, Marlow, by the bridge. hello@wrenmarlow.example</address>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Wren</p>
+  <div><span>Wren, High Street, Marlow</span><span>A made-up business. Photographs are illustrations made for this sample by <a href="index.html">Bale Studios</a>.</span></div>
+</footer>
+<script src="cine.js"></script>
+</body>
+</html>

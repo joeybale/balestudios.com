@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arden Skin Clinic, Guildford: treatments explained before they start (sample site)</title>
+<meta name="description" content="A sample Clean website by Bale Studios for a made-up private skin clinic in Guildford.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f4f1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine.css">
+<style>
+/* Clean. Concept: a clinic that shows its prices. Calm plaster, one plum, and a price list
+   you can read in ten seconds, set like the contents page of a good book. */
+:root{--bg:#f5f4f1;--bg2:#5d2a4f;--ink:#1d1d22;--dim:#5c5a61;--line:rgba(29,29,34,.18);--accent:#5d2a4f;--on-accent:#fff;
+  --display:"Newsreader",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--dls:-.02em;--r:4px}
+h1 i,h2 i{font-style:italic}
+.tone{--ink:#f6eef3;--dim:#dcc6d5;--line:rgba(246,238,243,.24);--accent:#f2d9d2;--on-accent:#3a1830;color:#f6eef3}
+.tone .btn{background:#f6eef3;color:#3a1830}
+.price{width:100%;border-collapse:collapse;margin-top:clamp(30px,5vw,60px)}
+.price th{font:500 .8125rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);text-align:left;padding:0 0 14px}
+.price td{padding:22px 0;border-top:1px solid var(--line);vertical-align:baseline;transition:background-color .25s var(--c-ease)}
+.price tr:last-child td{border-bottom:1px solid var(--line)}
+.price td:first-child{font:400 clamp(1.5rem,2.6vw,2.2rem)/1.1 var(--display);letter-spacing:-.02em;padding-right:24px}
+.price td:nth-child(2){color:var(--dim);padding-right:24px}
+.price td:nth-child(3),.price td:nth-child(4),.price th:nth-child(3),.price th:nth-child(4){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
+.price td:nth-child(4){font-weight:600;color:var(--accent)}
+.price tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+footer .big{font-size:clamp(2.2rem,10.4vw,11.6rem)}
+.note{color:var(--dim);font-size:.9375rem;margin-top:16px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,2.6vw,40px);margin-top:clamp(40px,6vw,90px)}
+.duo .frame{aspect-ratio:4/5;border-radius:var(--r)}
+@media (max-width:760px){
+  .price thead{display:none}
+  .price tr{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:18px 0;border-top:1px solid var(--line)}
+  .price td{padding:0;border:0!important}
+  .price td:nth-child(2){grid-column:1}.price td:nth-child(3){grid-column:1;text-align:left;padding:0;color:var(--dim)}
+  .price td:nth-child(4){grid-column:2;grid-row:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true"><span><b>Arden Skin Clinic</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Clean style. Arden Skin Clinic is a made-up business, so its prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+
+<header class="top" data-hide>
+  <a class="brand" href="#main">Arden Skin Clinic</a>
+  <ul>
+    <li><a href="#treatments">Treatments and prices</a></li>
+    <li><a href="#first">Your first visit</a></li>
+    <li><a href="#book">Find us</a></li>
+  </ul>
+  <a class="btn" href="#book" data-magnet>Book a consultation</a>
+</header>
+
+<main id="main">
+  <section class="hero2">
+    <div>
+      <h1 data-lines>Skin treatments in Guildford, explained before they start.</h1>
+      <p class="lead">Every course of treatment begins with a free 30-minute consultation with a doctor. You leave with a written plan and the full price, and there's no obligation to book.</p>
+      <div class="row">
+        <a class="btn" href="#book" data-magnet>Book a free consultation</a>
+        <a class="btn btn--line" href="#treatments">See the prices</a>
+      </div>
+    </div>
+    <figure class="frame" data-reveal><img src="img/c-hero.jpg" alt="The waiting room: a plum velvet armchair by a tall window with a linen curtain" fetchpriority="high"></figure>
+  </section>
+
+  <dl class="stats">
+    <div><dt>30 minutes</dt><dd>with a doctor before anything is booked</dd></div>
+    <div><dt>£0</dt><dd>for that first consultation</dd></div>
+    <div><dt>Same day</dt><dd>your written plan and full price, by email</dd></div>
+  </dl>
+
+  <section id="treatments" style="padding-top:0">
+    <div class="head"><h2 data-lines>Treatments and prices.</h2><p class="lead">Prices are per session. Your consultation will say how many sessions you need, so you know the total before you start.</p></div>
+    <table class="price">
+      <thead><tr><th scope="col">Treatment</th><th scope="col">What it helps with</th><th scope="col">Time</th><th scope="col">From</th></tr></thead>
+      <tbody>
+        <tr><td>Consultation with a doctor</td><td>Working out what's worth doing, and what isn't</td><td>30 min</td><td>Free</td></tr>
+        <tr><td>Chemical peel</td><td>Dull skin, uneven tone, early sun damage</td><td>45 min</td><td>£120</td></tr>
+        <tr><td>Microneedling</td><td>Fine lines, enlarged pores, acne scarring</td><td>60 min</td><td>£220</td></tr>
+        <tr><td>Anti-wrinkle injections</td><td>Frown lines, forehead lines, crow's feet</td><td>30 min</td><td>£250</td></tr>
+        <tr><td>Skin booster injections</td><td>Dry, crepey skin on the face and neck</td><td>30 min</td><td>£300</td></tr>
+        <tr><td>Dermal filler</td><td>Lost volume in the cheeks, lips and jawline</td><td>45 min</td><td>£350</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Injectable treatments are only booked after a face-to-face consultation with a prescriber.</p>
+    <div class="duo">
+      <figure class="frame" data-reveal><img src="img/c-cream.jpg" alt="A swirl of white cream on pale pink stone" loading="lazy"></figure>
+      <figure class="frame" data-reveal><img src="img/c-couch.jpg" alt="A treatment room with a white couch and a trolley of glass bottles" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="tone" id="first">
+    <div class="head"><h2 data-lines>Your first visit, step by step.</h2><p class="lead">Nothing is done at the first appointment. That's deliberate: you get time to think it over.</p></div>
+    <ol class="steps">
+      <li><h3>Consultation</h3><p>A doctor looks at your skin, asks about your health and listens to what's bothering you.</p></li>
+      <li><h3>A written plan</h3><p>You get the treatments, the number of sessions and the total price by email the same day.</p></li>
+      <li><h3>Treatment</h3><p>Booked when you're ready. Most people go back to work the same afternoon.</p></li>
+      <li><h3>Review</h3><p>A free check two weeks later to see how your skin has responded.</p></li>
+    </ol>
+  </section>
+
+  <section class="split split--top" id="book">
+    <div>
+      <h2 data-lines>Book a free consultation.</h2>
+      <p class="lead">Tell us a little about what you'd like help with and we'll offer you a time, usually within the week.</p>
+      <dl class="facts" style="margin:34px 0">
+        <dt>Clinic</dt><dd>Chertsey Street, Guildford. Five minutes' walk from the high street.</dd>
+        <dt>Open</dt><dd>Monday to Friday 9 to 7, Saturday 9 to 2</dd>
+        <dt>Email</dt><dd><a href="mailto:hello@ardenskin.example">hello@ardenskin.example</a></dd>
+      </dl>
+      <a class="btn" href="mailto:hello@ardenskin.example?subject=Consultation" data-magnet>Email to book a consultation</a>
+    </div>
+    <figure class="frame" data-reveal style="aspect-ratio:3/4;border-radius:4px"><img src="img/c-door.jpg" alt="The clinic's plum front door with a brass plate, up stone steps" loading="lazy"></figure>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Arden Skin Clinic</p>
+  <div><span>Arden Skin Clinic, Guildford</span><span>A made-up business. Photographs are illustrations made for this sample by <a href="index.html">Bale Studios</a>.</span></div>
+</footer>
+<script src="cine.js"></script>
+</body>
+</html>

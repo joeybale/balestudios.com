@@ -1,0 +1,92 @@
+/* Bale Studios: the Cinematic kit. Shared behaviour for the Cinematic sites; each site
+   sets its own colours and type through the custom properties below.
+   --c-bg, --c-ink, --c-accent, --c-on-accent, --c-display (font-family) */
+:root{--c-ease:cubic-bezier(.2,.8,.2,1);--c-enter:cubic-bezier(.22,1,.36,1);--c-io:cubic-bezier(.65,0,.35,1)}
+
+/* 1. Load curtain: the name, then the page. Removed by script; hidden without it. */
+.curtain{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--c-bg);color:var(--c-ink);pointer-events:none}
+.curtain span{font-family:var(--c-display);font-size:clamp(2rem,6vw,5rem);line-height:1;overflow:hidden;display:block}
+.curtain span b{display:block;font-weight:inherit;animation:c-up .7s var(--c-enter) both}
+.curtain.is-done{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--c-io)}
+.no-js .curtain,.curtain.is-gone{display:none}
+@keyframes c-up{from{transform:translateY(110%)}}
+
+/* 2. Headlines rise line by line out of a mask, once, when they come on screen. */
+[data-lines] .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+[data-lines] .ln>span{display:block;transform:translateY(108%);transition:transform 1s var(--c-enter);transition-delay:calc(var(--i,0) * 80ms)}
+[data-lines].is-in .ln>span{transform:none}
+
+/* 3. Photograph frames: open like a shutter, drift a little as the page moves. */
+.frame{position:relative;overflow:hidden;margin:0;background:color-mix(in srgb,var(--c-ink) 8%,var(--c-bg))}
+.frame img,.frame video{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;transform:translate3d(0,calc(var(--py,0) * 1px),0) scale(var(--zoom,1));transition:scale .9s var(--c-ease);will-change:transform}
+.frame[data-reveal]{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--c-io)}
+.frame[data-reveal].is-in{clip-path:inset(0)}
+a.frame:hover img,a:hover>.frame img,.frame.is-hover img{scale:1.04}
+.frame.is-missing{display:none}
+
+/* 5. Magnetic buttons lean towards the pointer. */
+[data-magnet]{transform:translate3d(calc(var(--mx,0) * 1px),calc(var(--my,0) * 1px),0);transition:transform .5s var(--c-enter)}
+[data-magnet].is-pulled{transition-duration:.12s}
+/* the thing you point at answers, in place of a cursor ring */
+[data-magnet]{transition:transform .5s var(--c-enter),scale .25s var(--c-ease),background-color .2s var(--c-ease),color .2s var(--c-ease)}
+[data-magnet]:hover{scale:1.05}
+[data-magnet]:active{scale:.97}
+
+/* 6. Drag rail: a row you pull sideways, with momentum. Scrolls natively on touch. */
+.rail{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab;padding-inline:var(--pad);scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail.is-drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.is-drag a{pointer-events:none}
+.rail>*{flex:0 0 auto;scroll-snap-align:start}
+.rail-bar{height:2px;margin:26px var(--pad) 0;background:color-mix(in srgb,var(--c-ink) 18%,transparent)}
+.rail-bar i{display:block;height:100%;width:30%;background:var(--c-ink);transform-origin:0 50%;transform:translateX(calc(var(--p,0) * 233%))}
+
+/* 7. Chapters: the picture holds still while the words pass, then changes. */
+.chapters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,100px)}
+.chapters__pics{position:sticky;top:12vh;height:76vh;align-self:start}
+.chapters__pics .frame{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--c-ease)}
+.chapters__pics .frame.is-on{opacity:1}
+.chapters__text>*{min-height:115vh;display:grid;align-content:center}
+.chapters__text>*:first-child{min-height:90vh;align-content:start}
+@media (max-width:900px){
+  .chapters{grid-template-columns:1fr}
+  .chapters__pics{top:0;height:52vh;z-index:1;margin-inline:calc(var(--pad) * -1)}
+  .chapters__text>*,.chapters__text>*:first-child{min-height:50svh;align-content:start;padding:28px 0}
+}
+
+/* 8. Statement: words light up as you read down. */
+[data-read] .w{opacity:.22;transition:opacity .4s linear}
+[data-read] .w.is-lit{opacity:1}
+
+/* 9. A slow band of words. Pauses on hover and with the page's pause control. */
+.band{overflow:hidden;white-space:nowrap;display:flex}
+.band>div{display:flex;flex:0 0 auto;gap:.6em;padding-right:.6em;animation:c-band 38s linear infinite}
+.band:hover>div,.is-paused .band>div{animation-play-state:paused}
+@keyframes c-band{to{transform:translateX(-100%)}}
+
+/* 10. Header gets out of the way going down, comes back going up. */
+[data-hide]{transition:transform .5s var(--c-enter)}
+[data-hide].is-away{transform:translateY(-110%)}
+
+@media (prefers-reduced-motion:reduce){
+  .curtain{display:none}
+  [data-lines] .ln>span{transform:none;transition:none}
+  .frame[data-reveal]{clip-path:none;transition:none}
+  .frame img,.frame video{transform:none;inset:0;height:100%}
+  [data-read] .w{opacity:1}
+  .band>div{animation:none}
+  [data-magnet]{transform:none}
+}
+
+/* the page at rest (?still), for screenshots: same as reduced motion */
+.is-still .curtain{display:none}
+.is-still [data-lines] .ln>span{transform:none;transition:none}
+.is-still .frame[data-reveal]{clip-path:none;transition:none}
+.is-still [data-read] .w{opacity:1}
+.is-still .band>div{animation:none}
+.is-still *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+
+/* page-to-page: the curtain falls before you leave; a hairline shows how far down you are */
+.curtain.is-leaving{display:grid!important;clip-path:inset(0);transition:clip-path .45s var(--c-io)}
+.curtain.is-leaving span b{animation:none}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;z-index:95;background:var(--c-accent);transform-origin:0 50%;transform:scaleX(var(--p,0));pointer-events:none}

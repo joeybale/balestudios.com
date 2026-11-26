@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en-GB" class="no-js" data-stone="nero">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calder Stone, Halifax: marble and granite worktops (sample site)</title>
+<meta name="description" content="A sample Cinematic website by Bale Studios for a made-up stone worktop yard in Halifax.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1d1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine-core.css">
+<style>
+/* Concept: the slab ticket. In a stone yard every slab stands in a rack with a chalked
+   ticket: number, quarry, thickness, price. The page is built the same way: one slab
+   standing tall on the first screen, the rack to choose from, edges drawn to scale with
+   their dimensions, and the job measured out on a ruler from day 1 to day 8. */
+:root{
+  --graphite:#1b1d1f; --graphite-2:#26292c; --concrete:#d8d9da; --chalk:#f5f3ef; --ink:#1b1d1f; --dim:#55585c;
+  --hivis:#c9441d; --hivis-ink:#9a3311; --line:rgba(27,29,31,.2);
+  --display:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(20px,4.4vw,72px); --ease:cubic-bezier(.2,.8,.2,1);
+  --c-bg:var(--graphite); --c-ink:var(--chalk); --c-accent:var(--hivis); --c-on-accent:#fff; --c-display:var(--display);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 1.0625rem/1.6 var(--display);font-stretch:100%;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+ol,ul{list-style:none;padding:0}
+img,video,svg{display:block}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--hivis);outline-offset:3px}
+.skip{position:absolute;left:12px;top:12px;z-index:120;background:#fff;color:#111;padding:10px 14px;transform:translateY(-300%)}.skip:focus{transform:none}
+.sample{position:relative;z-index:30;background:#050505;color:#e6e3dc;font-size:.8125rem;line-height:1.4;padding:9px var(--pad);display:flex;gap:16px;justify-content:space-between;align-items:center}
+.sample a{white-space:nowrap}
+.mono{font-family:var(--mono);font-size:.8125rem;letter-spacing:.02em}
+h1,h2{font-family:var(--display);font-weight:850;font-stretch:72%;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
+h2{font-size:clamp(2.8rem,6.4vw,6.2rem)}
+.lead{max-width:34rem;color:var(--dim);margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:50px;padding:0 22px;font:700 .9375rem/1 var(--display);font-stretch:100%;text-decoration:none;cursor:pointer;border:2px solid var(--ink);background:var(--ink);color:var(--chalk);transition:background-color .15s var(--ease),color .15s var(--ease),transform .15s var(--ease)}
+.btn:hover{background:var(--hivis);border-color:var(--hivis);color:#fff;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn--line{background:transparent;color:var(--ink)}
+.btn svg{width:14px;height:14px}
+
+/* header: a plain bar, like the sign over the yard gate */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 var(--pad);height:64px;background:var(--graphite);color:var(--chalk)}
+.brand{font:850 1.25rem/1 var(--display);font-stretch:72%;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.brand i{width:14px;height:14px;background:var(--hivis)}
+.top ul{display:flex;gap:30px;font-size:.9375rem}
+.top ul a{text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;transition:border-color .2s var(--ease)}
+.top ul a:hover{border-color:var(--hivis)}
+.top .btn{min-height:44px;background:var(--hivis);border-color:var(--hivis);color:#fff}
+.top .btn:hover{background:var(--chalk);border-color:var(--chalk);color:var(--ink)}
+
+/* hero: one slab standing in the rack, with its ticket; the headline beside it */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:calc(100svh - 102px);background:var(--graphite);color:var(--chalk);padding:0!important}
+.slab{position:relative;overflow:hidden;background:#111;min-height:420px}
+.stack{position:absolute;inset:0}
+.stack>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}
+html[data-stone="nero"] [data-is="nero"],html[data-stone="arabescato"] [data-is="arabescato"],html[data-stone="verde"] [data-is="verde"]{opacity:1}
+.ticket{position:absolute;left:clamp(16px,2.4vw,36px);bottom:clamp(16px,2.4vw,36px);z-index:2;background:var(--chalk);color:var(--ink);padding:16px 18px 14px;width:min(19rem,calc(100% - 32px));box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
+.ticket::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#8b8e92;box-shadow:inset 0 2px 3px rgba(0,0,0,.4)}
+.ticket b{display:block;font:850 1.5rem/1 var(--display);font-stretch:72%;text-transform:uppercase}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:10px}
+.ticket dt{color:var(--dim)}
+.ticket dd{text-align:right;font-variant-numeric:tabular-nums}
+.hero__copy{padding:clamp(40px,5vw,72px) var(--pad);display:grid;align-content:center;gap:0;position:relative}
+.ruler{position:absolute;left:0;top:0;bottom:0;width:22px;background:repeating-linear-gradient(to bottom,rgba(245,243,239,.55) 0 1px,transparent 1px 10px),repeating-linear-gradient(to bottom,rgba(245,243,239,.8) 0 1px,transparent 1px 50px);background-size:10px 100%,22px 100%;background-repeat:repeat-y;opacity:.5}
+.hero h1{font-size:clamp(3.4rem,6.2vw,6.6rem)}
+.hero h1 em{font-style:normal;color:#f27c52}
+.hero__copy>p{max-width:30rem;margin:24px 0 30px;font-size:1.125rem;color:#c9c7c2}
+.hero .btn--line{color:var(--chalk);border-color:var(--chalk)}
+.hero .btn--line:hover{background:var(--chalk);color:var(--ink);border-color:var(--chalk)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(30px,4vw,52px);padding-top:20px;border-top:1px solid rgba(245,243,239,.2)}
+.pick .mono{color:#a9a7a2;width:100%}
+.sw{width:48px;height:48px;border-radius:0;border:2px solid transparent;padding:3px;background:none;cursor:pointer;transition:border-color .2s var(--ease)}
+.sw i{display:block;width:100%;height:100%;background-size:cover;background-position:center}
+.sw[aria-pressed="true"]{border-color:var(--hivis)}
+.sw:hover{border-color:var(--chalk)}
+.quiet{font:500 .8125rem/1 var(--display);color:#c9c7c2;background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero__copy>p,.hero .row,.pick,.ticket{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease) .45s,transform .9s var(--ease) .45s}
+  .ticket{transform:rotate(-1.2deg) translateY(18px)}
+  .is-ready .hero h1,.is-ready .hero__copy>p,.is-ready .hero .row,.is-ready .pick{opacity:1;transform:none}
+  .is-ready .ticket{opacity:1;transform:rotate(-1.2deg)}
+  .is-ready .hero__copy>p{transition-delay:.55s}.is-ready .hero .row{transition-delay:.65s}.is-ready .pick{transition-delay:.75s}.is-ready .ticket{transition-delay:.9s}
+}
+.is-still .hero h1,.is-still .hero__copy>p,.is-still .hero .row,.is-still .pick{opacity:1;transform:none}
+.is-still .ticket{opacity:1;transform:rotate(-1.2deg)}
+
+main>section{padding:clamp(84px,10vw,150px) var(--pad)}
+.head{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+
+/* the rack: three slabs standing side by side */
+.rack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.rack button{display:grid;gap:14px;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.rack figure{aspect-ratio:2/3;overflow:hidden;position:relative;outline:3px solid transparent;outline-offset:4px;transition:outline-color .2s var(--ease)}
+.rack figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.rack button:hover figure img{transform:scale(1.03)}
+.rack button[aria-pressed="true"] figure{outline-color:var(--hivis)}
+.rack figure span{position:absolute;top:12px;left:12px;background:var(--chalk);padding:6px 9px}
+.rack h3{font:850 1.75rem/1 var(--display);font-stretch:72%;text-transform:uppercase}
+.rack p{color:var(--dim);font-size:.9375rem}
+.rack b{font-family:var(--mono);font-weight:500;font-size:.875rem;color:var(--hivis-ink)}
+
+/* edges, drawn to scale on drawing paper */
+.drawing{background-color:var(--chalk);background-image:linear-gradient(rgba(27,29,31,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(27,29,31,.06) 1px,transparent 1px);background-size:24px 24px}
+.profiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
+.profiles li{border-top:2px solid var(--ink);padding-top:18px}
+.profiles svg{width:100%;height:auto;margin-bottom:16px}
+.profiles .face{fill:#cfcbc4;stroke:var(--ink);stroke-width:1.5}
+.profiles .dim{stroke:var(--hivis-ink);stroke-width:1;fill:none}
+.profiles text{font-family:var(--mono);font-size:11px;fill:var(--hivis-ink)}
+.profiles h3{font:850 1.5rem/1 var(--display);font-stretch:72%;text-transform:uppercase}
+.profiles p{color:var(--dim);font-size:.9375rem;margin-top:6px}
+
+/* finished work: one big kitchen, two details */
+.work{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(12px,1.6vw,24px)}
+.work figure{position:relative;overflow:hidden}
+.work figure:first-child{grid-row:span 2}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.work figure:hover img{transform:scale(1.03)}
+.work figure:first-child img{aspect-ratio:auto;min-height:100%}
+.work figure:not(:first-child){aspect-ratio:4/3}
+.work figcaption{position:absolute;left:0;bottom:0;background:var(--graphite);color:var(--chalk);padding:10px 14px}
+
+/* the job on a ruler: day 1 to day 8 */
+.job{background:var(--graphite);color:var(--chalk)}
+.job .lead{color:#b5b3ae}
+.scale{position:relative;margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);padding-top:56px}
+.scale::before{content:"";position:absolute;left:0;right:0;top:20px;height:22px;background:repeating-linear-gradient(90deg,rgba(245,243,239,.45) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,var(--chalk) 0 2px,transparent 2px 120px);background-size:100% 10px,100% 22px;background-repeat:no-repeat;border-top:2px solid var(--chalk)}
+.scale li{display:grid;gap:14px;align-content:start}
+.scale .day{color:#f27c52;font-size:1rem}
+.scale figure{aspect-ratio:4/3;overflow:hidden}
+.scale img{width:100%;height:100%;object-fit:cover}
+.scale h3{font:850 2rem/1 var(--display);font-stretch:72%;text-transform:uppercase}
+.scale p{color:#b5b3ae}
+
+/* visit: the yard and its hours on a ticket */
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:0!important;background:var(--chalk)}
+.visit figure{min-height:560px;position:relative}
+.visit figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visit__copy{padding:clamp(56px,7vw,110px) var(--pad);display:grid;align-content:center}
+.hours{margin:28px 0 30px;border:2px solid var(--ink);padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;max-width:26rem}
+.hours dd{text-align:right;font-variant-numeric:tabular-nums}
+.visit address{font-style:normal;margin-top:20px;color:var(--dim)}
+
+footer{background:var(--graphite);color:#b5b3ae;padding:36px var(--pad);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;font-size:.9375rem}
+footer .brand{color:var(--chalk)}
+
+@media (max-width:1000px){
+  .top ul{display:none}
+  .hero{grid-template-columns:1fr}
+  .slab{min-height:64svh}
+  .ruler{display:none}
+  .profiles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .work{grid-template-columns:1fr}
+  .work figure:first-child{grid-row:auto;aspect-ratio:4/3}
+  .scale{grid-template-columns:1fr;gap:48px}
+  .scale::before{display:none}
+  .scale{padding-top:0}
+  .scale li{border-top:2px solid var(--chalk);padding-top:18px}
+  .visit{grid-template-columns:1fr}
+  .visit figure{min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:640px){
+  .sample{flex-direction:column;align-items:flex-start;gap:4px}
+  .rack{grid-template-columns:1fr;gap:36px}
+  .rack figure{aspect-ratio:4/3}
+  .profiles{grid-template-columns:1fr}
+  .hero .btn{width:100%}
+}
+@media (max-width:360px){.top .btn{padding:0 12px;font-size:.8125rem;white-space:nowrap}.brand{font-size:1.05rem;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true"><span><b style="font-weight:850;font-stretch:72%;text-transform:uppercase">Calder Stone</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Cinematic style. Calder Stone is a made-up business, so its prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+
+<header class="top">
+  <a class="brand" href="#main"><i aria-hidden="true"></i>Calder Stone</a>
+  <ul>
+    <li><a href="#rack">The rack</a></li>
+    <li><a href="#edges">Edges</a></li>
+    <li><a href="#work">Our work</a></li>
+    <li><a href="#job">How a job runs</a></li>
+  </ul>
+  <a class="btn" href="#visit">Visit the yard</a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="slab">
+      <div class="stack">
+        <img data-is="nero" src="img/stone-hero-nero.jpg" alt="" fetchpriority="high">
+        <video data-is="nero" data-key="stone" src="img/stone-hero-nero.mp4" poster="img/stone-hero-nero.jpg" muted playsinline loop preload="metadata" aria-hidden="true"></video>
+        <img data-is="arabescato" src="img/stone-hero-arabescato.jpg" alt="">
+        <img data-is="verde" src="img/stone-hero-verde.jpg" alt="">
+      </div>
+      <div class="ticket mono" aria-live="polite">
+        <b data-swap="stone" data-nero="Nero Marquina" data-arabescato="Arabescato" data-verde="Verde Alpi">Nero Marquina</b>
+        <dl>
+          <dt>Slab</dt><dd data-swap="stone" data-nero="CS-0412" data-arabescato="CS-0388" data-verde="CS-0431">CS-0412</dd>
+          <dt>Quarry</dt><dd data-swap="stone" data-nero="Markina, Spain" data-arabescato="Carrara, Tuscany" data-verde="Aosta Valley">Markina, Spain</dd>
+          <dt>Thickness</dt><dd data-swap="stone" data-nero="20 or 30 mm" data-arabescato="20 mm" data-verde="30 mm">20 or 30 mm</dd>
+          <dt>From</dt><dd data-swap="stone" data-nero="£410 / m²" data-arabescato="£520 / m²" data-verde="£470 / m²">£410 / m²</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="hero__copy">
+      <div class="ruler" aria-hidden="true"></div>
+      <h1>Worktops cut to <em>the millimetre</em> in Halifax.</h1>
+      <p>Marble, granite and quartzite, templated in your kitchen and cut on our own saws. You walk the rack and choose the actual slab.</p>
+      <div class="row">
+        <a class="btn" href="#visit" style="background:var(--hivis);border-color:var(--hivis);color:#fff">Book a yard visit</a>
+        <a class="btn btn--line" href="#rack">See the rack</a>
+      </div>
+      <div class="pick" role="group" aria-label="Choose a stone">
+        <span class="mono">In the rack this month</span>
+        <button class="sw" data-switch="stone" data-value="nero" aria-pressed="true" aria-label="Nero Marquina"><i style="background-image:url(img/stone-hero-nero.jpg)"></i></button>
+        <button class="sw" data-switch="stone" data-value="arabescato" aria-pressed="false" aria-label="Arabescato"><i style="background-image:url(img/stone-hero-arabescato.jpg)"></i></button>
+        <button class="sw" data-switch="stone" data-value="verde" aria-pressed="false" aria-label="Verde Alpi"><i style="background-image:url(img/stone-hero-verde.jpg)"></i></button>
+        <button class="quiet" data-pause="Pause the film" data-play="Play the film" aria-pressed="false">Pause the film</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="rack">
+    <div class="head">
+      <h2>Three slabs<br>in the rack.</h2>
+      <p class="lead">Pick one and the slab at the top of the page changes with it. Every slab is different, so you see yours before it's cut.</p>
+    </div>
+    <div class="rack">
+      <button data-switch="stone" data-value="nero" aria-pressed="true"><figure><img src="img/stone-hero-nero.jpg" alt="Nero Marquina marble, black with white veins" loading="lazy" style="object-position:30% 50%"><span class="mono">CS-0412</span></figure><h3>Nero Marquina</h3><p>Marble, northern Spain. Honed or polished.</p><b>from £410 / m²</b></button>
+      <button data-switch="stone" data-value="arabescato" aria-pressed="false"><figure><img src="img/stone-hero-arabescato.jpg" alt="Arabescato marble, white with grey veins" loading="lazy" style="object-position:60% 50%"><span class="mono">CS-0388</span></figure><h3>Arabescato</h3><p>Marble, Tuscany. Book-matched pairs.</p><b>from £520 / m²</b></button>
+      <button data-switch="stone" data-value="verde" aria-pressed="false"><figure><img src="img/stone-hero-verde.jpg" alt="Verde Alpi marble, deep green with pale veins" loading="lazy" style="object-position:45% 50%"><span class="mono">CS-0431</span></figure><h3>Verde Alpi</h3><p>Serpentine marble, Aosta Valley.</p><b>from £470 / m²</b></button>
+    </div>
+  </section>
+
+  <section class="drawing" id="edges">
+    <div class="head">
+      <h2>Four edges,<br>drawn to scale.</h2>
+      <p class="lead">The edge changes how a worktop feels under your hand more than the stone does. Each is cut on our saws and polished by hand.</p>
+    </div>
+    <ol class="profiles">
+      <li><svg viewBox="0 0 220 100" role="img" aria-label="Pencil round edge, 3 millimetre radius"><path class="face" d="M10 20h178a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6H10z"/><path class="dim" d="M206 20v48M202 20h8M202 68h8"/><text x="214" y="92" text-anchor="end">30 mm · R3</text></svg><h3>Pencil round</h3><p>A 3 mm radius. Clean and hard to chip.</p></li>
+      <li><svg viewBox="0 0 220 100" role="img" aria-label="Bevelled edge, 45 degrees"><path class="face" d="M10 20h170l14 14v34H10z"/><path class="dim" d="M206 20v48M202 20h8M202 68h8"/><text x="214" y="92" text-anchor="end">30 mm · 45°</text></svg><h3>Bevel</h3><p>A 45° cut on the top edge that catches the light.</p></li>
+      <li><svg viewBox="0 0 220 100" role="img" aria-label="Full bullnose edge"><path class="face" d="M10 20h160a24 24 0 0 1 0 48H10z"/><path class="dim" d="M206 20v48M202 20h8M202 68h8"/><text x="214" y="92" text-anchor="end">30 mm · full</text></svg><h3>Bullnose</h3><p>Fully rounded. The soft one, good with children.</p></li>
+      <li><svg viewBox="0 0 220 100" role="img" aria-label="Mitred apron edge, 60 millimetre face"><path class="face" d="M10 14h184v72h-18V32H10z"/><path class="dim" d="M206 14v72M202 14h8M202 86h8"/><text x="214" y="99" text-anchor="end">60 mm face</text></svg><h3>Mitred apron</h3><p>Makes a 20 mm slab read as a 60 mm block.</p></li>
+    </ol>
+  </section>
+
+  <section id="work">
+    <div class="head">
+      <h2>Where the<br>stone ends up.</h2>
+      <p class="lead">Kitchens, bathrooms and the odd fireplace, all within an hour of Halifax.</p>
+    </div>
+    <div class="work">
+      <figure><img src="img/stone-kitchen.jpg" alt="A kitchen island with dark green cabinets and a white veined marble worktop" loading="lazy"><figcaption class="mono">Arabescato island · 3.2 m, one slab</figcaption></figure>
+      <figure><img src="img/stone-bath.jpg" alt="A green marble bathroom vanity with a brass tap" loading="lazy" style="object-position:50% 60%"><figcaption class="mono">Verde Alpi vanity · 20 mm</figcaption></figure>
+      <figure><img src="img/stone-edge.jpg" alt="The rounded polished edge of a white marble worktop with water beads" loading="lazy"><figcaption class="mono">Bullnose · polished by hand</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="job" id="job">
+    <div class="head">
+      <h2>Eight days,<br>three visits.</h2>
+      <p class="lead">The fitters who template your kitchen are the ones who cut the stone and carry it in.</p>
+    </div>
+    <ol class="scale">
+      <li><span class="day mono">Day 1</span><figure><img src="img/stone-template.jpg" alt="Plywood templates laid on kitchen cabinets beside a laser measure" loading="lazy"></figure><h3>Template</h3><p>We measure your fitted cabinets with a laser and make a full-size template, cut-outs included.</p></li>
+      <li><span class="day mono">Days 2 to 7</span><figure><img src="img/stone-saw.jpg" alt="A bridge saw cutting black marble in a spray of water" loading="lazy"></figure><h3>Cut</h3><p>You approve where the veins fall on your slab. We cut and polish it in the yard.</p></li>
+      <li><span class="day mono">Day 8</span><figure><img src="img/stone-kitchen.jpg" alt="The finished marble worktop on a kitchen island" loading="lazy" style="object-position:70% 50%"></figure><h3>Fit</h3><p>Two fitters, one day. Joints colour-matched, the stone sealed before we leave.</p></li>
+    </ol>
+  </section>
+
+  <section class="visit" id="visit">
+    <figure><img src="img/stone-yard.jpg" alt="Upright marble slabs in racks under a gantry crane in the yard" loading="lazy"></figure>
+    <div class="visit__copy">
+      <h2>Come and<br>choose your slab.</h2>
+      <p class="lead">Bring your kitchen drawings if you have them. We'll put a sample of each stone on your worktop for a week.</p>
+      <dl class="hours mono">
+        <dt>Monday to Friday</dt><dd>8.00 – 17.00</dd>
+        <dt>Saturday</dt><dd>9.00 – 13.00</dd>
+        <dt>Sunday</dt><dd>Closed</dd>
+      </dl>
+      <div><a class="btn" href="mailto:yard@calderstone.example?subject=Yard%20visit" style="background:var(--hivis);border-color:var(--hivis);color:#fff">Email to book a visit</a></div>
+      <address>Shaw Lane, Halifax. yard@calderstone.example</address>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="brand"><i aria-hidden="true" style="width:14px;height:14px;background:var(--hivis)"></i>Calder Stone</span>
+  <span>A made-up business. Photographs are illustrations made for this sample by <a href="index.html">Bale Studios</a>.</span>
+</footer>
+<script src="cine.js"></script>
+</body>
+</html>
