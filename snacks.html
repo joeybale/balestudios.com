@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heftie, Leeds: big cookies baked to order and posted (sample site)</title>
+<meta name="description" content="A sample Clean website by Bale Studios for a made-up cookie brand in Leeds.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff4e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cine.css">
+<style>
+/* Clean, with a sweet tooth. Concept: an online cookie shop that feels like opening the box.
+   Butter-cream ground, cocoa ink, one loud orange, chunky type and rounded, squashy shapes. */
+:root{--bg:#fff4e0;--bg2:#2b160d;--ink:#2b160d;--dim:#583f34;--line:rgba(43,22,13,.16);--accent:#ff5b1f;--on-accent:#2b160d;
+  --butter:#ffd23f;--pink:#ffc8c2;--mint:#c9ecd2;--card:#fffaf0;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"DM Sans",system-ui,sans-serif;--dw:800;--dls:-.035em;--r:28px}
+body{font-size:1.0625rem}
+.ann{background:var(--accent);color:var(--ink);font:700 .875rem/1.3 var(--body);text-align:center;padding:10px var(--pad)}
+.top{margin-bottom:0;padding-block:12px}
+.top::before{opacity:.92}
+.brand{font-size:1.9rem}
+.top .btn{background:var(--ink);color:var(--bg)}
+.top .btn:hover{background:var(--accent);color:var(--ink)}
+.bag{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);font:700 .9375rem/1 var(--body);text-decoration:none;transition:background-color .2s var(--c-ease)}
+.bag:hover{background:var(--butter)}
+.bag b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:999px;background:var(--accent);font-size:.8125rem;transition:scale .3s var(--c-enter)}
+.bag b.pop{scale:1.35}
+.tr{display:flex;align-items:center;gap:10px}
+.btn{font-weight:700;min-height:54px;padding:0 28px}
+.btn--hot{background:var(--accent);color:var(--ink)}
+.btn--hot:hover{background:var(--ink);color:var(--bg)}
+.btn--line{border:2px solid var(--ink)}
+h2{font-size:clamp(2.6rem,6vw,5.4rem);line-height:.95;max-width:16ch}
+.lead{color:var(--dim);font-size:1.1875rem}
+.kick{display:inline-flex;align-items:center;gap:8px;font:700 .8125rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.kick::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;min-height:calc(100svh - 150px);padding:clamp(28px,4vw,56px) var(--pad) clamp(40px,5vw,72px)!important}
+.hero h1{font-size:clamp(3.4rem,7.6vw,8.2rem);line-height:.9;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:#d93d06}
+.hero .lead{max-width:30rem;margin:26px 0 32px;color:var(--ink)}
+.hero .frame{aspect-ratio:5/6;border-radius:calc(var(--r) * 1.4);max-height:calc(100svh - 200px);width:100%}
+.hero .frame img{object-position:50% 60%}
+.badge{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:2;width:clamp(104px,10vw,148px);aspect-ratio:1;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-content:center;text-align:center;font:800 clamp(1.6rem,2.6vw,2.4rem)/.9 var(--display);letter-spacing:-.03em;box-shadow:0 10px 30px -12px rgba(43,22,13,.5)}
+.badge small{display:block;font:700 .75rem/1.2 var(--body);letter-spacing:.02em;margin-top:6px}
+.hero-wrap{position:relative}
+.facts-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.facts-row li{font:500 .9375rem/1 var(--body);padding:11px 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}
+
+/* best-sellers */
+.shop{padding-top:clamp(70px,8vw,120px)!important}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.pc{background:var(--card);border-radius:var(--r);padding:12px 12px 20px;display:flex;flex-direction:column;transition:translate .3s var(--c-ease),box-shadow .3s var(--c-ease);border:1.5px solid var(--line)}
+.pc:hover{translate:0 -2px;box-shadow:0 18px 40px -24px rgba(43,22,13,.45)}
+.pc .frame{aspect-ratio:1;border-radius:calc(var(--r) - 10px)}
+.pc .frame img{transition:scale .6s var(--c-ease)}
+.pc:hover .frame img{scale:1.03}
+.pc .tag{position:absolute;left:12px;top:12px;z-index:2;font:700 .75rem/1 var(--body);padding:8px 11px;border-radius:999px;background:var(--butter)}
+.pc .tag--pink{background:var(--pink)}.pc .tag--mint{background:var(--mint)}
+.pc h3{font-size:1.6rem;line-height:1;margin:18px 8px 6px}
+.pc p{color:var(--dim);font-size:.9688rem;margin:0 8px;flex:1}
+.pc .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 8px}
+.pc .price{font:800 1.5rem/1 var(--display);letter-spacing:-.02em}
+.pc .price small{font:500 .8125rem/1 var(--body);color:var(--dim);margin-left:4px;letter-spacing:0}
+main>section{padding-block:clamp(72px,8.5vw,130px)}
+.pc .buy{margin-top:auto!important;padding-top:18px}
+.add{min-height:46px;padding:0 18px;font-size:.875rem}
+.add[aria-pressed="true"]{background:var(--accent);color:var(--ink)}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,96px);align-items:center}
+.why .frame{aspect-ratio:4/5;border-radius:var(--r)}
+.nums{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:0}
+.nums li{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;padding:22px 0;border-top:1.5px solid var(--ink)}
+.nums li:last-child{border-bottom:1.5px solid var(--ink)}
+.nums b{grid-row:1/3;font:800 clamp(2.4rem,4vw,3.4rem)/.9 var(--display);letter-spacing:-.04em;color:#d93d06;min-width:3.2ch}
+.nums h3{font:700 1.1875rem/1.25 var(--body);letter-spacing:0}
+.nums p{color:var(--dim);margin:0}
+
+/* story */
+.story{background:var(--butter)}
+.story .split{align-items:center}
+.story .frame{aspect-ratio:3/2;border-radius:var(--r)}
+.story p.lead{color:var(--ink);max-width:34rem}
+.story p+p{margin-top:16px}
+.sign{font:800 1.5rem/1 var(--display);margin-top:26px!important;display:block}
+
+/* boxes */
+.boxes .grid3{gap:clamp(14px,1.8vw,26px)}
+.oc{border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:translate .3s var(--c-ease),box-shadow .3s var(--c-ease)}
+.oc:hover{translate:0 -2px;box-shadow:0 18px 40px -24px rgba(43,22,13,.45)}
+.oc .frame{aspect-ratio:4/3}
+.oc .frame img{transition:scale .6s var(--c-ease)}
+.oc:hover .frame img{scale:1.03}
+.oc>div{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.oc h3{font-size:2rem;line-height:1}
+.oc .pr{font:800 2.6rem/1 var(--display);letter-spacing:-.04em;margin:14px 0 4px}
+.oc .pr small{font:500 .9375rem/1 var(--body);color:var(--dim);letter-spacing:0;margin-left:6px}
+.oc p{color:var(--dim);flex:1}
+.oc .btn{margin-top:22px;justify-content:center}
+.oc--club{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.oc--club p,.oc--club .pr small{color:#e6cfbf}
+.oc--club .btn{background:var(--accent);color:var(--ink)}
+.oc--club .btn:hover{background:var(--bg);color:var(--ink)}
+.ribbon{align-self:flex-start;font:700 .75rem/1 var(--body);padding:8px 11px;border-radius:999px;background:var(--butter);color:var(--ink);margin-bottom:14px}
+
+/* delivery and questions */
+.qa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,96px);align-items:start}
+.qa .facts{margin-top:30px}
+.faq details{border-top:1.5px solid var(--ink)}
+.faq details:last-child{border-bottom:1.5px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0;font:700 1.1875rem/1.3 var(--body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:0 0 auto;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--butter);font:800 1.4rem/1 var(--display);transition:rotate .3s var(--c-ease),background-color .2s}
+.faq summary:hover::after{background:var(--accent)}
+.faq details[open] summary::after{rotate:45deg}
+.faq details p{color:var(--dim);padding:0 0 22px;max-width:38rem}
+
+/* photo strip */
+.gram .head{align-items:end}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,18px);padding-inline:var(--pad)}
+.strip .frame{aspect-ratio:1;border-radius:calc(var(--r) - 6px)}
+.handle{font:700 1rem/1 var(--body)}
+
+/* newsletter */
+.news{background:var(--ink);color:var(--bg);border-radius:calc(var(--r) * 1.4);margin:0 var(--pad);padding:clamp(40px,6vw,90px) clamp(24px,5vw,80px)!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px;align-items:end}
+.news h2{color:var(--bg)}
+.news h2 em{font-style:normal;color:var(--butter)}
+.news p{color:#e6cfbf;margin-top:16px;max-width:30rem}
+.news form{display:grid;gap:10px}
+.news label{font:700 .9375rem/1 var(--body)}
+.news .row2{display:flex;gap:10px}
+.news input{flex:1;min-width:0;min-height:56px;border-radius:999px;border:2px solid #6b5246;background:transparent;color:var(--bg);font:500 1rem/1 var(--body);padding:0 22px}
+.news input::placeholder{color:#b89c8c}
+.news input:focus-visible{outline:2px solid var(--butter);outline-offset:2px;border-color:var(--butter)}
+.news .btn{background:var(--butter);color:var(--ink)}
+.news .btn:hover{background:var(--accent)}
+.news output{font-size:.9375rem;color:var(--butter);min-height:1.4em}
+
+footer{padding-top:clamp(60px,8vw,120px)}
+footer .big{font-size:clamp(5rem,26vw,26rem);color:var(--accent);line-height:.8;margin-bottom:34px}
+footer div a{color:var(--ink)}
+.credit{font-size:.8125rem;margin-top:14px;max-width:none;border:0!important;padding-top:0!important;display:block!important;line-height:1.5}
+
+@media (max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:20px!important}
+  .hero .frame{aspect-ratio:4/3;max-height:none}
+  .why,.qa,.news{grid-template-columns:1fr}
+  .why .frame{aspect-ratio:4/3}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip .frame{flex:0 0 62vw;scroll-snap-align:start}
+}
+@media (max-width:560px){
+  .grid4{grid-template-columns:1fr 1fr;gap:10px}
+  .pc{padding:8px 8px 14px;border-radius:20px}
+  .pc .frame{border-radius:14px}
+  .pc h3{font-size:1.2rem;margin:12px 4px 4px}
+  .pc p{display:none}
+  .pc .buy{flex-direction:column;align-items:stretch;margin:0 4px;gap:10px;padding-top:12px}
+  .pc .price{font-size:1.25rem}
+  .add{justify-content:center;width:100%}
+  .pc .tag{left:8px;top:8px}
+  .top .btn{display:none}
+  .hero .row .btn{width:100%;justify-content:center}
+  .hero{gap:22px}
+  .hero-wrap{order:-1}
+  .hero .frame{aspect-ratio:2/1;border-radius:24px}
+  .hero .frame img{object-position:50% 50%}
+  .badge{width:92px;font-size:1.45rem;right:10px;bottom:10px}
+  .badge small{font-size:.6875rem}
+  .hero .kick,.hero .btn--line,.facts-row{display:none}
+  .hero .lead{font-size:1.0625rem;margin:18px 0 22px}
+  .news .row2{flex-direction:column}
+  .news .btn{justify-content:center}
+  .news{margin:0 12px}
+  .nums li{gap:4px 16px}
+}
+@media (max-width:360px){.pc .price small{display:block;margin:4px 0 0}.add{padding:0 8px;font-size:.8125rem;white-space:nowrap}.pc .tag{font-size:.6875rem;padding:6px 8px;white-space:nowrap}.pc h3{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="curtain" aria-hidden="true" style="background:#ff5b1f;color:#2b160d"><span><b>Heftie</b></span></div>
+<div class="sample"><span>A sample website by Bale Studios, in the Clean style. Heftie is a made-up business, so its cookies, prices and details are invented.</span><a href="index.html">Back to Bale Studios</a></div>
+<p class="ann">Free delivery on orders over £30. Christmas boxes: order by 18 December.</p>
+
+<header class="top" data-hide>
+  <a class="brand" href="#main">Heftie</a>
+  <ul>
+    <li><a href="#shop">Cookies</a></li>
+    <li><a href="#boxes">Boxes and the Cookie Club</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+  </ul>
+  <div class="tr">
+    <a class="bag" href="#boxes" aria-label="Your box: 0 cookies"><span>Box</span><b id="count">0</b></a>
+    <a class="btn" href="#shop" data-magnet>Shop cookies</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div>
+      <span class="kick">Baked in Leeds, posted Monday to Thursday</span>
+      <h1 data-lines>Big, gooey cookies, <em>posted</em> to your door.</h1>
+      <p class="lead">Every Heftie weighs 150g, is baked the morning it's posted and lands on your mat within two days. Pick six, or let us choose for you every month.</p>
+      <div class="row">
+        <a class="btn btn--hot" href="#shop" data-magnet>Shop the cookies</a>
+        <a class="btn btn--line" href="#boxes">See the boxes</a>
+      </div>
+      <ul class="facts-row">
+        <li>From £3.50 a cookie</li>
+        <li>Fits through the letterbox</li>
+      </ul>
+    </div>
+    <div class="hero-wrap">
+      <figure class="frame" data-reveal><img src="img/snacks-hero.jpg" alt="Three thick chocolate chip cookies stacked on a wooden board" fetchpriority="high"></figure>
+      <p class="badge" aria-hidden="true">150g<small>every cookie</small></p>
+    </div>
+  </section>
+
+  <section class="shop" id="shop">
+    <div class="head">
+      <div><span class="kick">Best-sellers</span><h2 data-lines>Four cookies people order again.</h2></div>
+      <p class="lead">All four are baked to order, so nothing sits on a shelf. Add them one at a time, or save with a box of six.</p>
+    </div>
+    <div class="grid4">
+      <article class="pc">
+        <figure class="frame"><span class="tag">Most ordered</span><img src="img/snacks-bowl.jpg" alt="A bowl of chocolate chip cookies on a dark table" loading="lazy"></figure>
+        <h3>The Big Chip</h3>
+        <p>Brown butter dough, three kinds of chocolate, a pinch of sea salt on top.</p>
+        <div class="buy"><span class="price">£3.50<small>each</small></span><button class="btn add" type="button" data-add aria-pressed="false">Add to box</button></div>
+      </article>
+      <article class="pc">
+        <figure class="frame"><span class="tag tag--pink">Crunchy edges</span><img src="img/snacks-caramel.jpg" alt="A tall stack of thin, crisp caramel cookies on a white plate against red" loading="lazy"></figure>
+        <h3>Salted Caramel Snap</h3>
+        <p>Thin and crisp at the edge, chewy in the middle, with burnt caramel folded through.</p>
+        <div class="buy"><span class="price">£3.75<small>each</small></span><button class="btn add" type="button" data-add aria-pressed="false">Add to box</button></div>
+      </article>
+      <article class="pc">
+        <figure class="frame"><span class="tag tag--mint">Vegan</span><img src="img/snacks-oat.jpg" alt="Two golden oat cookies on a wooden table" loading="lazy"></figure>
+        <h3>Oat and Golden Syrup</h3>
+        <p>Jumbo oats and golden syrup, made with oat butter. No dairy, no eggs.</p>
+        <div class="buy"><span class="price">£3.50<small>each</small></span><button class="btn add" type="button" data-add aria-pressed="false">Add to box</button></div>
+      </article>
+      <article class="pc">
+        <figure class="frame"><span class="tag">New this month</span><img src="img/snacks-drizzle.jpg" alt="Cookies cooling on a wire rack, drizzled with dark chocolate and scattered with hazelnuts" loading="lazy"></figure>
+        <h3>Hazelnut Drizzle</h3>
+        <p>Toasted hazelnuts in the dough and dark chocolate poured over the top.</p>
+        <div class="buy"><span class="price">£3.95<small>each</small></span><button class="btn add" type="button" data-add aria-pressed="false">Add to box</button></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="why-s">
+    <div class="why">
+      <figure class="frame" data-reveal><img src="img/snacks-pan.jpg" alt="Three thick cookies in a small cast-iron pan" loading="lazy"></figure>
+      <div>
+        <span class="kick">Why they're heavier</span>
+        <h2 data-lines>150g of cookie, so the middle stays soft.</h2>
+        <ol class="nums">
+          <li><b>150g</b><h3>Thick enough to stay gooey</h3><p>Baked high and pulled out early, so the middle stays soft for days.</p></li>
+          <li><b>7am</b><h3>Baked the morning it's posted</h3><p>We only bake what's been ordered, then box it while it's still warm.</p></li>
+          <li><b>2.5cm</b><h3>The box fits your letterbox</h3><p>No waiting in for a courier. It drops on the mat with the post.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="split">
+      <figure class="frame" data-reveal><img src="img/snacks-dough.jpg" alt="Hands pressing soft dough on a floured worktop beside a tray of shaped balls" loading="lazy"></figure>
+      <div>
+        <span class="kick">Our story</span>
+        <h2 data-lines>One oven, one recipe, a lot of bad batches.</h2>
+        <p class="lead">Heftie started in a shared kitchen in Leeds, with a home oven and a recipe we kept changing until the middle stayed soft on day three. Friends asked for boxes, then friends of friends.</p>
+        <p class="lead">We still bake every cookie by hand, in batches of forty, and we still taste one from each tray before it goes in a box.</p>
+        <span class="sign">Ama and Josh, who bake them</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="boxes" id="boxes">
+    <div class="head">
+      <div><span class="kick">Boxes</span><h2 data-lines>Pick six, or join the Cookie Club.</h2></div>
+      <p class="lead">A box of six costs less than six on their own. The Club picks for you, with one flavour you can't buy anywhere else.</p>
+    </div>
+    <div class="grid3">
+      <article class="oc">
+        <figure class="frame"><img src="img/snacks-tray.jpg" alt="Rows of chocolate chip cookies laid out on white marble" loading="lazy"></figure>
+        <div>
+          <h3>Build a box</h3>
+          <p class="pr">£19<small>for 6 cookies</small></p>
+          <p>Any six from the range, mixed however you like. Posted the morning after you order.</p>
+          <a class="btn btn--hot" href="#shop">Build your box</a>
+        </div>
+      </article>
+      <article class="oc oc--club">
+        <figure class="frame"><img src="img/snacks-milk.jpg" alt="Chocolate chip cookies beside a glass of milk" loading="lazy"></figure>
+        <div>
+          <span class="ribbon">Members only flavour</span>
+          <h3>The Cookie Club</h3>
+          <p class="pr">£17<small>a month, 6 cookies</small></p>
+          <p>A box on the first Thursday of every month, with one Club-only flavour. Skip a month or stop any time online.</p>
+          <a class="btn" href="#news">Join the Club</a>
+        </div>
+      </article>
+      <article class="oc">
+        <figure class="frame"><img src="img/snacks-parcel.jpg" alt="Parcels wrapped in brown paper and red and white string, with a sprig of pine" loading="lazy"></figure>
+        <div>
+          <h3>Christmas box</h3>
+          <p class="pr">£26<small>for 8 cookies</small></p>
+          <p>Eight festive cookies, wrapped and sent with your own note inside. Order by 18 December for Christmas.</p>
+          <a class="btn btn--hot" href="#shop">Send a Christmas box</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="qa">
+      <div>
+        <span class="kick">Delivery and questions</span>
+        <h2 data-lines>Posting, keeping and allergens.</h2>
+        <dl class="facts">
+          <dt>Delivery</dt><dd>£3.95 by tracked post, free over £30</dd>
+          <dt>Baking days</dt><dd>Monday to Thursday</dd>
+          <dt>Posted</dt><dd>The afternoon it's baked</dd>
+          <dt>Email</dt><dd><a href="mailto:hello@heftie.example">hello@heftie.example</a></dd>
+        </dl>
+      </div>
+      <div class="faq">
+        <details open><summary>How long do the cookies keep?</summary><p>Seven days in their box, sealed. They're best in the first four. Ten seconds in the microwave brings back the gooey middle.</p></details>
+        <details><summary>When will my order be posted?</summary><p>Orders placed by midnight are baked the next baking morning and posted that afternoon. Orders on Thursday night are baked on Monday, so nothing sits in a sorting office over the weekend.</p></details>
+        <details><summary>What about allergens?</summary><p>Our kitchen handles wheat, milk, eggs, soya and nuts, including peanuts. Every cookie's full ingredients and allergens are on its page and printed on the box.</p></details>
+        <details><summary>Can I send a box as a present?</summary><p>Yes. Add a gift note at the checkout and we'll leave the price off the slip. It goes through their letterbox, so they don't need to be in.</p></details>
+        <details><summary>How do I skip or stop the Cookie Club?</summary><p>From your account, any time before the 25th of the month. There's no minimum number of boxes and no fee to stop.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="gram railwrap">
+    <div class="head">
+      <div><span class="kick">On Instagram</span><h2 data-lines>Fresh out of the oven, most mornings.</h2></div>
+      <p class="lead">The morning bake, boxes on their way out and next month's Club flavour, before anyone else sees it.</p>
+    </div>
+    <div class="strip">
+      <figure class="frame"><img src="img/snacks-gram-1.jpg" alt="Chocolate chip cookies beside a cup of black coffee" loading="lazy"></figure>
+      <figure class="frame"><img src="img/snacks-gram-2.jpg" alt="Two cookies on a hessian mat next to a cup of coffee and glasses" loading="lazy"></figure>
+      <figure class="frame"><img src="img/snacks-gram-4.jpg" alt="A cup of tea and a plate of cookies next to an open book" loading="lazy"></figure>
+      <figure class="frame"><img src="img/snacks-gram-5.jpg" alt="Freshly baked chocolate chunk cookies on baking paper with chopped chocolate" loading="lazy"></figure>
+      <figure class="frame"><img src="img/snacks-gram-3.jpg" alt="Crackled spiced cookies on a brass plate" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <div>
+      <h2 data-lines>New flavours land here <em>first.</em></h2>
+      <p>One email a month: the next Club flavour, the odd early batch, and how to join the Cookie Club when places open.</p>
+    </div>
+    <form id="signup" novalidate>
+      <label for="email">Your email address</label>
+      <div class="row2">
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button class="btn" type="submit">Sign me up</button>
+      </div>
+      <output id="said" for="email" aria-live="polite"></output>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p class="big" aria-hidden="true">Heftie</p>
+  <div><span>Heftie, Leeds. <a href="mailto:hello@heftie.example">hello@heftie.example</a></span><span>A made-up business, made for this sample by <a href="index.html">Bale Studios</a>.</span></div>
+  <p class="credit">Stand-in photographs via Wikimedia Commons by Lisa Fotios, PICSELI, Cel Lisboa, Daria Nepriakhina, Mara Conan, Picdrome, Nathan Lemon, Erol Ahmed, Brigitte Tohm, Mshuang2 and Jennifer Pallian (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>), and Ewelina Podrez-Siama and Shixart1985 (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), cropped.</p>
+</footer>
+<script src="cine.js"></script>
+<script>
+/* the box counter: a sample of how a real store's basket answers, nothing is stored or sent */
+(function(){
+  var n=0,count=document.getElementById('count'),bag=document.querySelector('.bag');
+  document.querySelectorAll('[data-add]').forEach(function(b){
+    b.addEventListener('click',function(){
+      n++;count.textContent=n;bag.setAttribute('aria-label','Your box: '+n+(n===1?' cookie':' cookies'));
+      count.classList.add('pop');setTimeout(function(){count.classList.remove('pop')},300);
+      b.setAttribute('aria-pressed','true');b.textContent='Added';
+      setTimeout(function(){b.setAttribute('aria-pressed','false');b.textContent='Add another'},1400);
+    });
+  });
+  var f=document.getElementById('signup'),said=document.getElementById('said'),e=document.getElementById('email');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!e.value||!e.checkValidity()){said.textContent='Please enter an email address, like name@example.com.';e.focus();return;}
+    said.textContent='This is a sample site, so nothing was sent.';
+  });
+})();
+</script>
+</body>
+</html>
