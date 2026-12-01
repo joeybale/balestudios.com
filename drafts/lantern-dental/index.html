@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Lantern House Dental Practice | NHS and private dentist in Wadhurst</title>
+<meta name="description" content="NHS and private dental care at Lantern Cottage, Durgates, Wadhurst. Implants, cosmetic dentistry, hygiene and whitening. Evening and Saturday appointments. Call 01892 782629.">
+<meta property="og:title" content="Lantern House Dental Practice, Wadhurst">
+<meta property="og:description" content="NHS and private dental care in Wadhurst, East Sussex. Call 01892 782629 to book.">
+<meta property="og:image" content="img/smile-hero.jpg">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f4; --surface:#f1ede6; --line:#e2ddd3;
+  --ink:#1f2522; --muted:#575d59;
+  --accent:#a91d57; --accent-ink:#fff; --accent-dark:#8c1747;
+  --leaf:#7fa52a; --band:#1f2b25; --band-ink:#eef0ea;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1200px; --gutter:clamp(20px,4vw,48px);
+  --r:14px; --bar:34px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;padding-top:var(--bar);background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1.08;margin:0}
+h1{font-size:clamp(42px,5.4vw,74px)}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:clamp(22px,2vw,26px);line-height:1.2}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.eyebrow{font:600 13px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:36em}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:calc(var(--bar) + 8px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* draft bar */
+.draftbar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:60;background:#15191a;color:#d9dcd7;font:500 12.5px/var(--bar) var(--sans);text-align:center;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.draftbar a{color:#fff;text-underline-offset:3px}
+
+/* header */
+.site-head{position:sticky;top:var(--bar);z-index:50;background:rgba(250,248,244,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand img{height:62px;width:auto}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:6px 0}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a:not(.btn):hover::after{transform:scaleX(1)}
+.menu-btn{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s,border-color .18s,color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.btn-light{background:#fff;color:var(--band)}
+.btn-light:hover{background:var(--band-ink)}
+.btn-outline-light{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* sections */
+section{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head .lede{justify-self:end}
+
+/* hero */
+.hero{padding:clamp(36px,5vw,64px) 0 clamp(56px,7vw,88px);min-height:calc(100svh - var(--bar) - 76px);display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:center}
+.hero h1{margin:18px 0 24px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 36px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding:22px 0 0;border-top:1px solid var(--line);list-style:none;margin:0;font-size:15px;color:var(--muted)}
+.facts li{display:flex;align-items:center;gap:9px}
+.facts .phone-only{display:none}
+.facts li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--leaf);flex:none}
+.hero-photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1/1;background:var(--surface)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.35}
+.hero-tag strong{display:block;font-weight:600}
+.hero-tag .dot{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.hero-tag .dot svg{width:20px;height:20px}
+[data-enter]>*{opacity:0;transform:translateY(14px);animation:enter .8s cubic-bezier(.2,.7,.2,1) forwards}
+[data-enter]>*:nth-child(2){animation-delay:.12s}
+@keyframes enter{to{opacity:1;transform:none}}
+.hero-photo img{transform:scale(1.06);animation:settle 1.4s cubic-bezier(.2,.7,.2,1) .1s forwards}
+@keyframes settle{to{transform:scale(1)}}
+
+/* treatments */
+#treatments{background:var(--surface)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(31,37,34,.35)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#fff}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.03)}
+.card .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{color:var(--muted);font-size:15.5px}
+.card .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;color:var(--accent);display:inline-flex;gap:8px;align-items:center}
+.card .more span{transition:transform .2s}
+.card:hover .more span{transform:translateX(4px)}
+
+/* implants */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
+.split .ph{border-radius:var(--r);overflow:hidden;background:#fff}
+.split .ph img{width:100%;transition:transform .6s ease}
+.split .ph:hover img{transform:scale(1.02)}
+.stack>*+*{margin-top:22px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--muted)}
+.ticks li strong{color:var(--ink);font-weight:600}
+.ticks svg{width:20px;height:20px;margin-top:3px;color:var(--leaf)}
+.stat{display:flex;align-items:baseline;gap:16px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{font:400 clamp(44px,5vw,60px)/1 var(--serif);color:var(--accent)}
+.stat span{color:var(--muted);font-size:15.5px;max-width:22em}
+.textlink{font-weight:600;color:var(--accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-underline-offset .2s}
+.textlink:hover{text-underline-offset:7px}
+
+/* why */
+#why{background:var(--band);color:var(--band-ink)}
+#why .eyebrow{color:#e889b0}
+#why .lede{color:#b9c0b9}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px}
+.faces div{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .6s ease}
+.faces div:hover img{transform:scale(1.03)}
+.reasons{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;list-style:none;padding:0;margin:0}
+.reasons li{border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+.reasons h3{font-size:21px;margin-bottom:10px;color:#fff}
+.reasons p{font-size:15px;color:#b9c0b9}
+
+/* team */
+.team{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.person{background:var(--surface);border-radius:var(--r);padding:clamp(26px,3vw,40px)}
+.person .role{font-size:14px;font-weight:600;color:var(--accent);margin:8px 0 16px}
+.person p{color:var(--muted)}
+.person.lead h3{font-size:clamp(28px,3vw,36px)}
+.person.lead blockquote{margin:22px 0 0;padding:0;font:400 clamp(20px,1.8vw,23px)/1.4 var(--serif);color:var(--ink)}
+.side{display:grid;gap:20px}
+.mono{width:52px;height:52px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:500 19px/1 var(--serif);color:var(--accent);margin-bottom:16px}
+
+/* new patients */
+#new-patients{background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;list-style:none;padding:0;margin:0 0 28px;counter-reset:s}
+.steps li{background:var(--bg);border-radius:var(--r);padding:30px 28px 32px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:400 44px/1 var(--serif);color:var(--accent);margin-bottom:22px}
+.steps h3{margin-bottom:10px}
+.steps p{color:var(--muted);font-size:15.5px}
+.cta-band{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;background:var(--band);color:var(--band-ink);border-radius:var(--r);padding:clamp(28px,4vw,44px)}
+.cta-band h3{font-size:clamp(26px,2.6vw,34px);color:#fff;margin-bottom:8px}
+.cta-band p{color:#b9c0b9}
+.cta-band .acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.address{font:400 clamp(40px,5.4vw,76px)/1.02 var(--serif);letter-spacing:-.02em;margin:18px 0 30px}
+.address span{color:var(--muted)}
+.contact-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.contact-list li{border-bottom:1px solid var(--line)}
+.contact-list a,.contact-list div{display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:center;padding:20px 0;text-decoration:none;min-height:64px}
+.contact-list small{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.contact-list b{font-weight:500;font-size:19px}
+.contact-list .arr{color:var(--accent);transition:transform .2s}
+.contact-list a:hover .arr{transform:translateX(4px)}
+.contact-list a:hover b{color:var(--accent)}
+.note{margin-top:28px;color:var(--muted);font-size:15.5px}
+.note a{font-weight:600}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 48px;font-size:14.5px;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center}
+.foot img{height:44px;width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot a{text-decoration:none;display:inline-block;padding:10px 0}
+.foot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* phone action bar */
+.callbar{display:none}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .reasons{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;background:none;font:600 15px var(--sans);color:var(--ink);cursor:pointer}
+  .nav.open{display:flex;position:fixed;inset:calc(var(--bar) + 76px) 0 0 0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--gutter) 40px;overflow:auto}
+  .nav.open a{font:400 30px/1.2 var(--serif);padding:18px 0;border-bottom:1px solid var(--line)}
+  .nav.open a::after{display:none}
+  .nav.open .btn{margin-top:28px;font:600 17px var(--sans);min-height:54px;border-bottom:0}
+  .hero{min-height:0}
+  .hero-grid,.split,.visit-grid,.team,.sec-head{grid-template-columns:1fr}
+  .sec-head .lede{justify-self:start}
+  .hero-photo{aspect-ratio:4/3.4;order:-1}
+  .split .ph{order:-1}
+  .steps{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  body{padding-bottom:76px}
+  body{padding-top:var(--bar)}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,248,244,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .callbar .btn{min-height:50px;padding:0 12px;font-size:15.5px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .brand img{height:54px}
+  .head-row{height:68px}
+  .nav.open{inset:calc(var(--bar) + 68px) 0 0 0}
+  :root{--bar:44px}
+  .draftbar{font-size:12px;line-height:1.35;white-space:normal;display:flex;align-items:center;justify-content:center;height:var(--bar)}
+  .cards,.faces,.reasons{grid-template-columns:1fr}
+  .faces{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:40px}
+  .faces div{aspect-ratio:3/4}
+  .hero-actions .btn{width:100%}
+  .cta-band .acts .btn{width:100%}
+  .hero-photo{aspect-ratio:5/4}
+  .hero-photo img{object-position:50% 30%}
+  .hero-tag{display:none}
+  .facts .phone-only{display:flex}
+  .hero{padding-top:12px}
+  .contact-list a,.contact-list div{grid-template-columns:1fr auto;gap:4px 12px}
+  .contact-list small{grid-column:1/-1}
+  .contact-list b{font-size:17px;overflow-wrap:anywhere}
+  .card .ph{aspect-ratio:16/10}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-enter]>*{opacity:1;transform:none}
+  .hero-photo img{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="draftbar" role="note"><span>Free draft homepage made for Lantern House Dental Practice by <a href="https://balestudios.com">Bale Studios</a> · Not live</span></div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-row">
+    <a class="brand" href="#top" aria-label="Lantern House Dental Practice, back to top"><img src="img/logo.png" width="335" height="140" alt="Lantern House Dental Practice"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#treatments">Treatments</a>
+      <a href="#implants">Implants</a>
+      <a href="#team">Our team</a>
+      <a href="#new-patients">New patients</a>
+      <a href="#visit">Find us</a>
+      <a class="btn btn-primary" href="tel:01892782629">Book an appointment</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid" data-enter>
+      <div>
+        <p class="eyebrow">Durgates, Wadhurst · East Sussex</p>
+        <h1>NHS and private dentistry in <em>Wadhurst.</em></h1>
+        <p class="lede">A friendly, modern practice where you feel at home. From a simple check-up to dental implants, our team gives you care you can trust.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:01892782629">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Book on 01892 782629
+          </a>
+          <a class="btn btn-ghost" href="#new-patients">New patients</a>
+        </div>
+        <ul class="facts">
+          <li>NHS and private care</li>
+          <li>Evening and Saturday appointments</li>
+          <li>Flexible finance available</li>
+          <li class="phone-only">Led by Dr Stavros Oikonomou, UK specialist list for prosthodontics</li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <img src="img/smile-hero.jpg" width="674" height="674" alt="A smiling patient">
+        <div class="hero-tag">
+          <span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span><strong>Led by Dr Stavros Oikonomou</strong>On the UK specialist list for prosthodontics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="treatments">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Treatments</p>
+          <h2 style="margin-top:14px">Care for healthy teeth and a confident smile</h2>
+        </div>
+        <p class="lede">Every treatment starts with a full assessment and a plan with more than one option, so you choose what suits you.</p>
+      </div>
+      <div class="cards">
+        <a class="card" href="#implants">
+          <div class="ph"><img src="img/implant-jaw.jpg" width="1200" height="716" alt="Model of a dental implant in the lower jaw" loading="lazy"></div>
+          <div class="body">
+            <h3>Dental implants</h3>
+            <p>Replace one, several or all of your teeth with implants that look, feel and work like your own.</p>
+            <span class="more">How implants work <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card" href="#new-patients">
+          <div class="ph"><img src="img/veneers-before-after.jpg" width="595" height="640" alt="Teeth before and after porcelain veneers" loading="lazy" style="object-position:50% 45%"></div>
+          <div class="body">
+            <h3>Cosmetic dentistry</h3>
+            <p>Porcelain veneers, all-porcelain crowns and bridges, made with the very best dental labs.</p>
+            <span class="more">Ask about veneers <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card" href="#new-patients">
+          <div class="ph"><img src="img/check-up.jpg" width="970" height="583" alt="A patient having her teeth checked" loading="lazy"></div>
+          <div class="body">
+            <h3>Dental hygiene</h3>
+            <p>Our hygienists scale and polish away plaque and tartar, and give you a plan for your routine at home.</p>
+            <span class="more">Book a hygienist visit <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card" href="#new-patients">
+          <div class="ph"><img src="img/whitening.jpg" width="1400" height="877" alt="A smile showing teeth before and after whitening" loading="lazy"></div>
+          <div class="body">
+            <h3>Teeth whitening</h3>
+            <p>Prescription-only whitening, after we check your teeth and gums, matched to your lifestyle.</p>
+            <span class="more">Ask about whitening <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="implants">
+    <div class="wrap split">
+      <div class="ph"><img src="img/implant-diagram.jpg" width="1400" height="1050" alt="Diagram of a titanium implant holding a crown between natural teeth" loading="lazy"></div>
+      <div class="stack">
+        <p class="eyebrow">Implant centre</p>
+        <h2>Dental implants: a secure, long-term way to replace teeth</h2>
+        <p class="lede">A small titanium post is placed in the jawbone. Once it has settled, your new crown or bridge is fixed to it, usually in porcelain for a natural finish.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Suitable at any age.</strong> We check your bone, gums and general health first.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Protects your jaw.</strong> Filling a gap stops the bone shrinking and other teeth moving.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>An alternative to loose dentures.</strong> Implants feel as strong and secure as your own teeth.</span></li>
+        </ul>
+        <div class="stat"><b>95%</b><span>success rate in healthy mouths, as reported in studies of dental implants.</span></div>
+        <p><a class="textlink" href="tel:01892782629">Call 01892 782629 to talk about implants</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Why patients stay with us</p>
+          <h2 style="margin-top:14px">A long-established team for East Sussex and Kent</h2>
+        </div>
+        <p class="lede">Affordable, durable treatment, with support through healing and long after your treatment ends.</p>
+      </div>
+      <div class="faces">
+        <div><img src="img/patient-man.jpg" width="677" height="677" alt="A smiling man" loading="lazy"></div>
+        <div><img src="img/patient-relaxed.jpg" width="677" height="677" alt="A smiling woman resting her head on her hand" loading="lazy"></div>
+        <div><img src="img/patient-older.jpg" width="677" height="677" alt="A smiling older woman holding an apple" loading="lazy"></div>
+      </div>
+      <ul class="reasons">
+        <li><h3>Advanced options</h3><p>The latest techniques and materials, from dentists with extensive postgraduate training.</p></li>
+        <li><h3>Evenings and Saturdays</h3><p>Late appointments for busy diaries. Saturdays by appointment.</p></li>
+        <li><h3>Care at every stage</h3><p>We look after you through every step of your treatment.</p></li>
+        <li><h3>A refurbished practice</h3><p>Designed with your comfort in mind, with free wifi while you wait.</p></li>
+        <li><h3>A friendly team</h3><p>Helpful, dedicated support staff, all trained to a high standard.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Our team</p>
+          <h2 style="margin-top:14px">The people you will see at Lantern House</h2>
+        </div>
+        <p class="lede">A thriving, friendly practice with a history of making good dentistry a little more affordable.</p>
+      </div>
+      <div class="team">
+        <article class="person lead">
+          <div class="mono" aria-hidden="true">SO</div>
+          <h3>Dr Stavros Oikonomou</h3>
+          <p class="role">Dentist · GDC no. 210247 · UK Prosthodontist specialty list</p>
+          <p>A dentist since 2005, Stavros spent four years at Tufts University in Boston specialising in prosthodontics, oral maxillofacial surgery and implantology. He moved to the UK in 2011 and has worked on NHS and private treatment ever since.</p>
+          <blockquote>“I am very proud of the team and services we deliver at Lantern Dental. I look forward to welcoming you to our practice.”</blockquote>
+        </article>
+        <div class="side">
+          <article class="person">
+            <div class="mono" aria-hidden="true">GS</div>
+            <h3>Gina Shepheard</h3>
+            <p class="role">Reception and practice administration</p>
+            <p>Gina has welcomed patients at Lantern Dental for many years, and supports the dentists with the day-to-day running of the practice.</p>
+          </article>
+          <article class="person">
+            <div class="mono" aria-hidden="true">CK</div>
+            <h3>Cornelia Kennedy</h3>
+            <p class="role">Lantern Dental team</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="new-patients">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">New patients</p>
+          <h2 style="margin-top:14px">Starting with us is simple</h2>
+        </div>
+        <p class="lede">New to Lantern House? Call us, or email if that is easier, to ask about your first appointment.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Get in touch</h3><p>Call 01892 782629 or email info@lanterndental.co.uk to ask about your first appointment.</p></li>
+        <li><h3>Your assessment</h3><p>A full check-up and a clear treatment plan, with more than one option where there is one.</p></li>
+        <li><h3>Treatment and aftercare</h3><p>Continuous support through healing, and we keep looking after you years after treatment.</p></li>
+      </ol>
+      <div class="cta-band">
+        <div>
+          <h3>Spread the cost with flexible finance</h3>
+          <p>Call us to learn more about finance and book an appointment.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-light" href="tel:01892782629">Call 01892 782629</a>
+          <a class="btn btn-outline-light" href="mailto:info@lanterndental.co.uk?subject=New%20patient%20appointment">Email the practice</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="eyebrow">Find us</p>
+        <p class="address">Lantern Cottage,<br>Durgates, Wadhurst <span>TN5&nbsp;6DF</span></p>
+        <p class="lede">Caring for patients across East Sussex and Kent. Evening and Saturday appointments are available; call to check times.</p>
+      </div>
+      <div>
+        <ul class="contact-list">
+          <li><a href="tel:01892782629"><small>Phone</small><b>01892 782629</b><span class="arr" aria-hidden="true">→</span></a></li>
+          <li><a href="mailto:info@lanterndental.co.uk"><small>Email</small><b>info@lanterndental.co.uk</b><span class="arr" aria-hidden="true">→</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lantern+House+Dental+Practice+Durgates+Wadhurst+TN5+6DF" target="_blank" rel="noopener"><small>Directions</small><b>Open in Google Maps</b><span class="arr" aria-hidden="true">→</span></a></li>
+        </ul>
+        <p class="note">Referring a patient? <a class="textlink" href="https://lanterndental.co.uk/dentist-referals/">Use our dentist referral form</a>.<br>Been to see us? <a class="textlink" href="https://lanterndental.co.uk/review-page/">Tell us about your visit</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="img/logo.png" width="335" height="140" alt="Lantern House Dental Practice" loading="lazy">
+    <nav aria-label="Footer">
+      <a href="#treatments">Treatments</a>
+      <a href="#team">Our team</a>
+      <a href="#new-patients">New patients</a>
+      <a href="#visit">Find us</a>
+    </nav>
+    <p>© <span id="yr">2026</span> Lantern House Dental Practice. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="callbar" aria-label="Quick contact">
+  <a class="btn btn-primary" href="tel:01892782629">Call to book</a>
+  <a class="btn btn-ghost" href="mailto:info@lanterndental.co.uk?subject=New%20patient%20appointment">Email us</a>
+</div>
+
+<script>
+(function(){
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  var head=document.querySelector('.site-head');
+  function onScroll(){head.classList.toggle('scrolled',window.scrollY>8)}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('nav');
+  function setOpen(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''}
+  btn.addEventListener('click',function(){setOpen(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setOpen(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus()}});
+})();
+</script>
+</body>
+</html>
