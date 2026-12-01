@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en-GB" data-type="place">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Baskerville Hall Hotel, Clyro, Hay-on-Wye</title>
+<meta name="description" content="A country house hotel built in 1839, set in 130 acres above the Wye Valley, a mile from Hay-on-Wye. 28 en-suite rooms, indoor pool and sauna, restaurant and events.">
+<meta name="site-kind" content="other"><meta name="page-type" content="place"><meta name="page-kind" content="place">
+<meta name="theme-color" content="#efe9e0">
+<meta property="og:title" content="Baskerville Hall Hotel, Clyro, Hay-on-Wye">
+<meta property="og:description" content="A country house hotel built in 1839, in 130 acres above the Wye Valley.">
+<meta property="og:image" content="img/hall-front.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hall-front.jpg">
+<style>
+:root{
+  --bg:#efe9e0; --surface:#e2d9cb; --ink:#22261f; --muted:#57584f; --accent:#2e5b44; --accent-ink:#ffffff;
+  --line:rgba(34,38,31,.16);
+  --serif:"Lora",Georgia,"Times New Roman",serif; --sans:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1200px; --gut:24px; --side:clamp(16px,5vw,120px);
+  --bar:32px; --nav:64px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--nav) + 8px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.2vw,56px);line-height:1.08}
+h2{font-size:clamp(30px,3vw,42px);line-height:1.15}
+h3{font-size:20px;line-height:1.4;font-weight:500}
+p{margin:0}
+.wrap{width:min(var(--wrap),100% - 2*var(--side));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;text-decoration:none}
+.skip:focus{top:calc(var(--bar) + 8px)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* draft bar */
+.draftbar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:60;background:var(--ink);color:#e9e4da;font:500 12.5px/var(--bar) var(--sans);text-align:center;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.draftbar a{color:#fff;text-underline-offset:3px}
+
+/* nav */
+.nav{position:fixed;top:var(--bar);left:0;right:0;z-index:50;height:var(--nav);background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:32px}
+.logo{font:500 21px/1 var(--serif);text-decoration:none;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo svg{flex:none}
+.nav__links{display:flex;gap:28px}
+.nav__links a,.ulink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease);padding:12px 0}
+.nav__links a:hover,.ulink:hover{background-size:100% 1px}
+.nav__links a{font-size:15.5px;font-weight:500}
+.toggle{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;margin-right:-10px}
+.menu{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;background:var(--accent);color:var(--accent-ink);font:600 16px/1 var(--sans);text-decoration:none;border:1px solid var(--accent);transition:transform .2s var(--ease),background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.btn:hover{transform:translateY(-2px);background:#264c39;box-shadow:0 6px 14px -8px rgba(34,38,31,.5)}
+.btn:active{transform:translateY(0) scale(.98);box-shadow:none}
+.btn--sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn--line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--line:hover{background:var(--ink);color:var(--bg)}
+.arrow{display:inline-block;transition:transform .25s var(--ease)}
+a:hover .arrow{transform:translateX(4px)}
+
+/* photos */
+.ph{margin:0;overflow:hidden;background:var(--surface);position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+a.ph:hover img,a:hover>.ph img{transform:scale(1.03)}
+
+/* sections */
+main>section{padding:112px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+.head p{color:var(--muted);max-width:44ch}
+.label{font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.muted{color:var(--muted)}
+.alt{background:var(--surface)}
+
+/* hero */
+.hero{padding:calc(var(--bar) + var(--nav)) 0 0}
+.hero__photo{height:min(56vh,520px);min-height:300px}
+.hero__photo img{object-position:50% 45%}
+.hero__row{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);padding:40px 0 56px;align-items:start}
+.hero__row h1{grid-column:1/span 7}
+.hero__side{grid-column:8/span 5;display:flex;flex-direction:column;gap:24px;padding-top:6px}
+.hero__side p{font-size:19px;line-height:1.55}
+.hero__facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 32px;padding-top:28px;margin-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:15.5px;list-style:none;padding-left:0}
+.hero__facts b{color:var(--ink);font-weight:600}
+[data-enter]>*{animation:enter .9s var(--ease) both}
+[data-enter] .hero__row{animation-delay:.15s}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* visit */
+.moment{font:400 clamp(44px,7vw,104px)/1.02 var(--serif);letter-spacing:-.03em;margin:12px 0 48px}
+.moment a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 96%/0 2px no-repeat;transition:background-size .4s var(--ease)}
+.moment a:hover{background-size:100% 2px}
+.split{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:stretch}
+.panel{grid-column:1/span 6;background:var(--surface);padding:48px;display:flex;flex-direction:column;gap:28px}
+.split .ph{grid-column:7/span 6;min-height:420px}
+.panel__cols{display:grid;grid-template-columns:1fr;gap:16px}
+.contact{display:flex;flex-wrap:wrap;column-gap:28px}
+.addr{font:400 20px/1.5 var(--serif);font-style:normal}
+.addr a{text-decoration:none}
+.contact a{display:block;padding:6px 0;font-weight:500}
+.times{list-style:none;margin:0;padding:0}
+.times li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.times li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut)}
+.room{text-decoration:none;display:flex;flex-direction:column;transition:transform .25s var(--ease)}
+.room:hover{transform:translateY(-2px)}
+.room .ph{aspect-ratio:4/3}
+.room h3{margin-top:20px}
+.room p{font-size:16px;line-height:1.5}
+.room .price{margin-top:8px;font-weight:600;font-size:17px}
+.room .go{margin-top:12px;font-weight:500;font-size:15.5px;color:var(--accent)}
+.tariff{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);margin-top:72px}
+.tariff>div{grid-column:span 6}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.rows li b{font-weight:500}
+.rows li small{display:block;color:var(--muted);font-size:16px}
+.rows li span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.note{margin-top:20px;font-size:16px;color:var(--muted)}
+
+/* dining: tall-small */
+.ts{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.ts__tall{grid-column:1/span 6;aspect-ratio:4/5}
+.ts__text{grid-column:8/span 5;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.ts__text h2{margin-bottom:20px}
+.ts__text p{margin-bottom:16px}
+.ts__small{aspect-ratio:1/1;width:min(282px,60%)}
+
+/* house: trio */
+.trio{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:start}
+.trio .a{grid-column:1/span 5;aspect-ratio:4/5}
+.trio .b{grid-column:6/span 4;aspect-ratio:1/1}
+.trio .c{grid-column:10/span 3;aspect-ratio:4/3}
+.trio__text{grid-column:6/span 7;margin-top:-120px;max-width:58ch}
+.trio__text p+p{margin-top:12px}
+
+/* history: story */
+.story{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:start}
+.story__text{grid-column:1/span 6}
+.story__text h2{margin-bottom:24px}
+.story__text p{font-size:19px;line-height:1.6;margin-bottom:16px}
+.story__text p.muted{font-size:17px}
+.story .ph{grid-column:7/span 6;aspect-ratio:4/3}
+
+/* grounds: bleed */
+.bleed{height:560px;margin:0}
+.bleed img{object-position:50% 55%}
+.acts{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);margin-top:56px}
+.acts>p{grid-column:1/span 5;font-size:19px}
+.acts ul{grid-column:7/span 6;list-style:none;margin:0;padding:0;columns:2;column-gap:24px}
+.acts li{padding:9px 0;border-bottom:1px solid var(--line);break-inside:avoid;font-size:16px}
+
+/* events: orders */
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gut)}
+.order{text-decoration:none;display:flex;flex-direction:column;border-top:1px solid var(--ink);padding-top:20px;transition:transform .25s var(--ease)}
+.order:hover{transform:translateY(-2px)}
+.order .ph{aspect-ratio:4/3;margin-bottom:20px}
+.order h3{margin-bottom:8px}
+.order p{font-size:16px;line-height:1.6;color:var(--muted)}
+.order .go{margin-top:14px;font-weight:500;color:var(--accent)}
+
+/* close + footer */
+.close{padding:112px 0 0}
+.close__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut);align-items:center}
+.close__text{grid-column:1/span 6}
+.close__text h2{font-size:clamp(34px,4vw,56px);margin-bottom:20px}
+.close__text p{font-size:19px;margin-bottom:32px;max-width:40ch}
+.close__btns{display:flex;flex-wrap:wrap;gap:12px}
+.close .ph{grid-column:7/span 6;aspect-ratio:1/1;max-height:560px;width:100%}
+footer{padding:96px 0 120px;border-top:1px solid var(--line);margin-top:112px}
+.foot{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gut)}
+.foot__addr{grid-column:1/span 6;font:400 30px/1.3 var(--serif);font-style:normal}
+.foot__addr a{text-decoration:none}
+.foot__col{grid-column:span 3;font-size:16px}
+.foot__col h3{font:600 13px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;color:var(--muted)}
+.foot__col a{display:block;padding:5px 0;text-decoration:none}
+.foot__col a:hover{text-decoration:underline;text-underline-offset:3px}
+.legal{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.bigname{font:400 min(12vw,150px)/1 var(--serif);letter-spacing:-.035em;margin-top:56px;white-space:nowrap;overflow:hidden}
+
+/* phone action bar */
+.actionbar{display:none}
+
+@media (max-width:1023px){
+  .nav__links{display:none}
+  .nav .btn{display:none}
+  .toggle{display:inline-flex;align-items:center;justify-content:center}
+  .menu{position:fixed;inset:calc(var(--bar) + var(--nav)) 0 0 0;background:var(--bg);z-index:49;padding:24px var(--side);flex-direction:column}
+  .menu.open{display:flex}
+  .menu a{font:400 30px/1.2 var(--serif);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+  .hero__row h1,.hero__side{grid-column:1/-1}
+  .split .ph,.panel{grid-column:1/-1}
+  .rooms,.orders{grid-template-columns:1fr 1fr}
+  .tariff>div{grid-column:1/-1}
+  .ts__tall{grid-column:1/span 6}.ts__text{grid-column:7/span 6}
+  .trio__text{grid-column:1/-1;margin-top:32px}
+  .story__text,.story .ph{grid-column:1/-1}
+  .acts>p,.acts ul{grid-column:1/-1}
+  .close__text,.close .ph{grid-column:1/-1}
+  .foot__addr{grid-column:1/-1}.foot__col{grid-column:span 6}
+}
+@media (max-width:767px){
+  body{font-size:16px;padding-bottom:76px}
+  main>section{padding:72px 0}
+  .head{margin-bottom:32px}
+  .hero__photo{height:auto;aspect-ratio:4/3;min-height:0}
+  .hero__photo img{object-position:50% 40%}
+  .hero__row{padding:28px 0 40px;gap:16px}
+  .hero__side .btn{width:100%}
+  .hero__facts{gap:6px 20px}
+  .moment{margin:8px 0 32px}
+  .panel{padding:24px}
+  .panel__cols{grid-template-columns:1fr}
+  .split .ph{min-height:0;aspect-ratio:4/5}
+  .rooms,.orders{grid-template-columns:1fr;gap:48px}
+  .tariff{margin-top:48px;row-gap:40px}
+  .ts__tall,.ts__text{grid-column:1/-1}
+  .ts__tall{aspect-ratio:4/5}
+  .ts__small{width:50%}
+  .trio .a{grid-column:1/-1}
+  .trio .b{grid-column:1/span 6}
+  .trio .c{grid-column:7/span 6;aspect-ratio:1/1}
+  .bleed{height:auto;aspect-ratio:4/5}
+  .acts{margin-top:32px;row-gap:24px}
+  .acts ul{columns:1}
+  .close{padding-top:72px}
+  .close .ph{aspect-ratio:4/3}
+  .close__btns .btn{flex:1 1 100%}
+  footer{padding:64px 0 48px;margin-top:72px}
+  .foot__addr{font-size:24px}
+  .foot__col{grid-column:1/-1}
+  .actionbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
+  .actionbar.show{transform:none}
+  .actionbar .btn{flex:1}
+}
+@media (max-width:520px){
+  :root{--bar:40px}
+  .draftbar{font-size:12px;line-height:1.3;white-space:normal;padding:4px 16px;display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draftbar" role="note">Free draft homepage made for Baskerville Hall Hotel by <a href="https://balestudios.com">Bale Studios</a> · Not live</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Baskerville Hall Hotel, back to top">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 20V9l9-7 9 7v11h-6v-6H8v6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      Baskerville Hall
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#rooms">Rooms</a>
+      <a href="#dining">Dining</a>
+      <a href="#history">History</a>
+      <a href="#events">Events</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn--sm" href="tel:+441497820033">Call to book</a>
+    <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h16M2 14h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Mobile">
+  <a href="#rooms">Rooms and prices</a>
+  <a href="#dining">Dining</a>
+  <a href="#house">The house</a>
+  <a href="#history">History</a>
+  <a href="#events">Events and conferences</a>
+  <a href="#visit">Find us</a>
+</nav>
+
+<main id="main">
+  <section class="hero" id="top" data-enter aria-labelledby="hero-h" style="padding-bottom:0">
+    <figure class="ph hero__photo"><img src="img/hall-front.jpg" width="1440" height="700" alt="The stone front of Baskerville Hall on a sunny day, framed by trees" fetchpriority="high"></figure>
+    <div class="wrap hero__row">
+      <h1 id="hero-h">A country house hotel a&nbsp;mile from Hay-on-Wye</h1>
+      <div class="hero__side">
+        <p>Built in 1839 for the Baskerville family, set in 130 acres of Welsh countryside overlooking the Wye Valley.</p>
+        <div><a class="btn" href="tel:+441497820033">Call to book: 01497 820 033</a></div>
+      </div>
+      <ul class="hero__facts">
+        <li><b>28</b> en-suite rooms</li>
+        <li>Indoor heated pool and sauna</li>
+        <li>Breakfast included</li>
+        <li>Free parking</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">Find us</h2>
+      <p class="moment"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baskerville+Hall+Hotel+Clyro+HR3+5LE"><span style="white-space:nowrap">Clyro,</span> <span style="white-space:nowrap">Hay-on-Wye</span></a></p>
+      <div class="split">
+        <div class="panel">
+          <div class="panel__cols">
+            <address class="addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baskerville+Hall+Hotel+Clyro+HR3+5LE">Baskerville Hall Hotel<br>Clyro Court, Hay-on-Wye<br>Powys HR3 5LE</a></address>
+            <div class="contact">
+              <a class="ulink" href="tel:+441497820033">01497 820 033</a>
+              <a class="ulink" href="mailto:info@baskervillehall.co.uk">info@baskervillehall.co.uk</a>
+            </div>
+          </div>
+          <div>
+            <p class="label">Driving times</p>
+            <ul class="times">
+              <li><span>From Cardiff</span><span>60 to 80 min</span></li>
+              <li><span>From Bristol</span><span>100 to 120 min</span></li>
+              <li><span>From Birmingham</span><span>100 to 120 min</span></li>
+              <li><span>From London</span><span>160 to 180 min</span></li>
+            </ul>
+          </div>
+          <p class="muted">Hay-on-Wye is a twenty-minute walk away, and Brecon 14 miles west. Ample free car and coach parking.</p>
+        </div>
+        <a class="ph" href="https://www.google.com/maps/search/?api=1&amp;query=Baskerville+Hall+Hotel+Clyro+HR3+5LE" aria-label="Open Baskerville Hall Hotel in maps"><img src="img/hall-from-drive.jpg" width="800" height="524" alt="Baskerville Hall seen across its fields and drive, with forest behind" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms" class="alt" aria-labelledby="rooms-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="rooms-h">Rooms and prices</h2>
+        <p>Tariff 2026, per room per night, full traditional breakfast included.</p>
+      </div>
+      <div class="rooms">
+        <a class="room" href="tel:+441497820033">
+          <figure class="ph"><img src="img/executive-four-poster.jpg" width="1200" height="583" alt="Executive room with a carved four-poster bed and antique furniture" loading="lazy"></figure>
+          <h3>Executive rooms</h3>
+          <p class="muted">Individually styled, some with four-poster beds. Twin or double.</p>
+          <p class="price">£170 a night</p>
+          <span class="go">Call to book this room <span class="arrow">→</span></span>
+        </a>
+        <a class="room" href="tel:+441497820033">
+          <figure class="ph"><img src="img/standard-twin.jpg" width="650" height="432" alt="Standard twin room with en-suite door, mirror and window" loading="lazy"></figure>
+          <h3>Standard rooms</h3>
+          <p class="muted">Double or twin, en-suite, with tea and coffee and a TV.</p>
+          <p class="price">£135 a night</p>
+          <span class="go">Call to book this room <span class="arrow">→</span></span>
+        </a>
+        <a class="room" href="tel:+441497820033">
+          <figure class="ph"><img src="img/family-room.jpg" width="650" height="432" alt="Family room with a double bed, two single beds and a table by the window" loading="lazy"></figure>
+          <h3>Family rooms</h3>
+          <p class="muted">Two adults and two children, en-suite.</p>
+          <p class="price">£195 a night</p>
+          <span class="go">Call to book this room <span class="arrow">→</span></span>
+        </a>
+      </div>
+      <div class="tariff">
+        <div>
+          <p class="label">Singles and extra guests</p>
+          <ul class="rows">
+            <li><b>Executive single</b><span>£120</span></li>
+            <li><b>Standard single</b><span>£95</span></li>
+            <li><span><b>Extra adult</b><small>Executive / family room</small></span><span>£70 / £55</span></li>
+            <li><span><b>Extra child</b><small>Executive / family room</small></span><span>£37.50 / £30</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label">Groups, camping and dogs</p>
+          <ul class="rows">
+            <li><span><b>Multishare rooms</b><small>Four people or more, per person</small></span><span>£50</span></li>
+            <li><span><b>Dormitories</b><small>8 to 16 beds, per person, towels not provided</small></span><span>£40</span></li>
+            <li><span><b>Camping</b><small>Per adult / child under 12, includes pool and showers</small></span><span>£16 / £8</span></li>
+            <li><span><b>Well-behaved dogs</b><small>Please mention when booking</small></span><span>£20</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Residents use the indoor pool and sauna free (please book a time with reception). A £50 deposit per room per night secures a booking. <a class="ulink" href="https://www.baskervillehall.co.uk/wordpress/?page_id=11">Full booking terms <span class="arrow">→</span></a></p>
+    </div>
+  </section>
+
+  <section id="dining" aria-labelledby="dining-h">
+    <div class="wrap ts">
+      <a class="ph ts__tall" href="tel:+441497820033" aria-label="Call to book a table"><img src="img/restaurant-view.jpg" width="641" height="532" alt="A set table with yellow flowers and wine glasses by a window looking out to the hills" loading="lazy" style="object-position:45% 50%"></a>
+      <div class="ts__text">
+        <div>
+          <h2 id="dining-h">Dinner in an oak-panelled room</h2>
+          <p>Good fresh home-cooked food, using local produce wherever possible: Welsh Black Beef, Hereford Beef, Welsh Lamb and vegetables from nearby growers.</p>
+          <ul class="rows">
+            <li><b>Breakfast</b><span>from 8am</span></li>
+            <li><b>Restaurant, daily</b><span>7pm to 9pm</span></li>
+            <li><b>Bar food</b><span>7pm to 9:30pm</span></li>
+            <li><b>Group set menus</b><span>by arrangement</span></li>
+          </ul>
+        </div>
+        <a class="ph ts__small" href="https://www.baskervillehall.co.uk/wordpress/?page_id=254" aria-label="More about the restaurant"><img src="img/event-dinner.jpg" width="1024" height="713" alt="A dining room laid with round tables, white cloths and fairy lights" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="house" class="alt" aria-labelledby="house-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="house-h">Inside the Hall</h2>
+        <a class="ulink" href="https://www.baskervillehall.co.uk/wordpress/">See the full gallery <span class="arrow">→</span></a>
+      </div>
+      <div class="trio">
+        <a class="ph a" href="https://www.baskervillehall.co.uk/wordpress/"><img src="img/reception-staircase.jpg" width="1200" height="583" alt="Reception hall with arches and a red-carpeted double staircase" loading="lazy" style="object-position:50% 50%"></a>
+        <a class="ph b" href="https://www.baskervillehall.co.uk/wordpress/"><img src="img/lounge.jpg" width="1200" height="583" alt="The lounge with chandelier, ornate ceiling and fireplace" loading="lazy"></a>
+        <a class="ph c" href="https://www.baskervillehall.co.uk/wordpress/"><img src="img/pool.jpg" width="1200" height="583" alt="The indoor heated swimming pool" loading="lazy"></a>
+        <div class="trio__text">
+          <p>The superb staircase gives a hint of the opulence of this historic building, and the 19th-century style carries through many rooms.</p>
+          <p class="muted">Relax in the lounge or the residents' bar before dinner, or after a busy day in the indoor heated pool and sauna. Free Wi-Fi in reception.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" aria-labelledby="history-h">
+    <div class="wrap story">
+      <div class="story__text">
+        <p class="label">The Hound of the Baskervilles</p>
+        <h2 id="history-h">The house that inspired Sherlock Holmes</h2>
+        <p>Thomas Mynors Baskerville built the Hall in 1839 for his second wife, Elizabeth. Arthur Conan Doyle was a family friend who often came to stay, and here he learnt the local legend of the hounds of the Baskervilles.</p>
+        <p class="muted">It is said he turned it into Holmes's most famous case on nearby Hergest Ridge, then set the book in Devon "to ward off tourists". Since 1984 the present owner, David Hodby, has restored the house.</p>
+        <a class="ulink" href="https://www.baskervillehall.co.uk/wordpress/?page_id=9">Read the full history <span class="arrow">→</span></a>
+      </div>
+      <a class="ph" href="https://www.baskervillehall.co.uk/wordpress/?page_id=9" aria-label="Read the full history"><img src="img/foundation-stone.jpg" width="800" height="664" alt="The Hall's foundation stone, laid in 1839 by Thomas Mynors Baskerville" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section id="grounds" aria-labelledby="grounds-h" style="padding-top:0">
+    <div class="wrap head" style="margin-bottom:40px">
+      <h2 id="grounds-h">130 acres at the foot of the Black Mountains</h2>
+      <a class="ulink" href="https://www.baskervillehall.co.uk/wordpress/?page_id=21">All activities <span class="arrow">→</span></a>
+    </div>
+    <figure class="ph bleed"><img src="img/tree-lined-drive.jpg" width="1440" height="700" alt="The tree-lined drive to the Hall in spring, with daffodils along the fences" loading="lazy"></figure>
+    <div class="wrap acts">
+      <p>Fields and woodland of our own, with the Brecon Beacons National Park and the River Wye on the doorstep. Many activities run from the grounds, and we can book the rest for you.</p>
+      <ul>
+        <li>Walking and guided walks</li>
+        <li>Pony trekking</li>
+        <li>Canadian canoeing</li>
+        <li>Gorge walking</li>
+        <li>Archery</li>
+        <li>Caving</li>
+        <li>Mountain biking</li>
+        <li>Clay pigeon shooting</li>
+        <li>Quad trekking</li>
+        <li>Team challenge and raft building</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="events" class="alt" aria-labelledby="events-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="events-h">Events, weddings and conferences</h2>
+        <p>Box office at reception: 01497 820 033 or <a class="ulink" href="mailto:Booking@baskervillehall.co.uk">Booking@baskervillehall.co.uk</a></p>
+      </div>
+      <div class="orders">
+        <a class="order" href="https://www.baskervillehall.co.uk/wordpress/?page_id=697">
+          <figure class="ph"><img src="img/event-stage.jpg" width="768" height="1024" alt="The ballroom set for a tribute night, with stage lights and tables" loading="lazy"></figure>
+          <h3>What's on</h3>
+          <p>Tribute nights, a Faulty Towers dining experience, murder mysteries and seasonal celebrations through the year.</p>
+          <span class="go">See the events <span class="arrow">→</span></span>
+        </a>
+        <a class="order" href="mailto:info@baskervillehall.co.uk?subject=Wedding%20or%20party%20enquiry">
+          <figure class="ph"><img src="img/hall-through-trees.jpg" width="800" height="524" alt="Baskerville Hall glimpsed through trees and flowers from across the valley" loading="lazy"></figure>
+          <h3>Weddings and parties</h3>
+          <p>Celebrate in a historic country house. Exclusive use of the hotel, its grounds and facilities can be arranged.</p>
+          <span class="go">Ask about your date <span class="arrow">→</span></span>
+        </a>
+        <a class="order" href="https://www.baskervillehall.co.uk/wordpress/?page_id=17">
+          <figure class="ph"><img src="img/conference-room.jpg" width="1200" height="583" alt="Conference room with a screen, chandeliers and a set table" loading="lazy"></figure>
+          <h3>Conferences and team breaks</h3>
+          <p>Five rooms for 10 to 250 delegates, with ornate ceilings and oak panelling. Rooms, activities and meals in one package.</p>
+          <span class="go">Ask for a quote <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="wrap close__grid">
+    <div class="close__text">
+      <h2 id="close-h">Book your stay with us</h2>
+      <p>Call reception to book a room, a table or the pool, or email us with any question.</p>
+      <div class="close__btns">
+        <a class="btn" href="tel:+441497820033">Call 01497 820 033</a>
+        <a class="btn btn--line" href="mailto:info@baskervillehall.co.uk">Email the hotel</a>
+      </div>
+    </div>
+    <a class="ph" href="tel:+441497820033" aria-label="Call to book"><img src="img/executive-oak.jpg" width="1440" height="700" alt="Executive room with an oak four-poster bed, armchair and garden window" loading="lazy" style="object-position:45% 50%"></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <address class="foot__addr"><a href="https://www.google.com/maps/search/?api=1&amp;query=Baskerville+Hall+Hotel+Clyro+HR3+5LE">Clyro Court, Hay-on-Wye,<br>Powys HR3 5LE</a></address>
+      <div class="foot__col">
+        <h3>Contact</h3>
+        <a href="tel:+441497820033">+44 (0)1497 820033</a>
+        <a href="mailto:info@baskervillehall.co.uk">info@baskervillehall.co.uk</a>
+        <a href="https://www.facebook.com/baskerville.hallhotel">Facebook</a>
+      </div>
+      <div class="foot__col">
+        <h3>The hotel</h3>
+        <a href="#rooms">Rooms and prices</a>
+        <a href="#dining">Dining</a>
+        <a href="#history">History</a>
+        <a href="#events">Events</a>
+        <a href="https://www.baskervillehall.co.uk/wordpress/?page_id=544">Camping</a>
+      </div>
+    </div>
+    <p class="bigname" aria-hidden="true">Baskerville Hall</p>
+    <div class="legal">
+      <span>© Baskerville Hall Hotel Limited</span>
+      <span>Photographs: Baskerville Hall Hotel</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn" href="tel:+441497820033">Call to book</a>
+  <a class="btn btn--line" href="mailto:info@baskervillehall.co.uk">Email</a>
+</nav>
+
+<script>
+(function(){
+  var t=document.querySelector('.toggle'),m=document.getElementById('menu');
+  function set(o){m.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':'';}
+  t.addEventListener('click',function(){set(!m.classList.contains('open'))});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  var bar=document.querySelector('.actionbar'),hb=document.querySelector('.hero .btn'),cl=document.querySelector('.close__btns');
+  function upd(){var h=hb.getBoundingClientRect(),c=cl.getBoundingClientRect(),H=innerHeight;bar.classList.toggle('show',h.bottom<0&&!(c.top<H&&c.bottom>0))}
+  if(bar&&hb&&cl){addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}
+})();
+</script>
+</body>
+</html>
