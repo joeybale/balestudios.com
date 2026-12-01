@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Northside Farm | Wedding Venue in Northumberland</title>
+<meta name="description" content="Exclusive-use farm wedding venue in Horsley, Northumberland: a converted barn, courtyard and gin gang ceremony room on 70 acres. Up to 150 day and 250 evening guests.">
+<meta property="og:title" content="Northside Farm | Wedding Venue in Northumberland">
+<meta property="og:description" content="A converted barn, courtyard and gin gang ceremony room on 70 acres of Northumberland countryside, yours alone for up to three days.">
+<meta property="og:image" content="img/hero-ceremony.jpg">
+<meta name="theme-color" content="#f4efe7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe7; --surface:#ebe3d6; --ink:#1f2620; --muted:#5d625a; --line:#d8cebd;
+  --accent:#3e5a3c; --accent-ink:#fff; --stone:#b9a17c; --dark:#1d241e;
+  --wrap:1240px; --gut:clamp(16px,4vw,40px); --r:4px;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+  --bar:34px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.2vw,68px)}
+h3{font-size:30px}
+p{margin:0 0 1em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.lead{font-size:19px;color:var(--muted);max-width:56ch}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:16px;top:calc(var(--bar) + 8px);z-index:100;background:var(--ink);color:#fff;padding:10px 14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* draft bar */
+.draft{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:60;background:var(--dark);color:#e9e3d8;font:500 12.5px/var(--bar) var(--sans);text-align:center;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.draft a{color:#fff;text-underline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:var(--bar);z-index:50;background:rgba(244,239,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:var(--bar)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.brand{font-family:var(--serif);font-size:28px;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s;padding:4px 0}
+.nav ul a:hover{background-size:100% 1px}
+.menu-btn{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--r);font:600 15px/1 var(--sans);text-decoration:none;border:1px solid var(--accent);transition:transform .2s,background .2s,color .2s;cursor:pointer}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:#2f472e;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn-ghost:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:14px}
+.link{font-weight:600;color:var(--accent);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .3s}
+.link:hover{background-size:0 1px;background-position:100% 100%}
+
+/* photo frames */
+.ph{overflow:hidden;border-radius:var(--r);background:var(--surface)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.03)}
+
+/* sections */
+section{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.sec-head p{margin:0;color:var(--muted)}
+
+/* hero */
+.hero{padding:0;min-height:calc(100svh - var(--bar) - 69px);display:grid}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;width:100%;padding-top:40px;padding-bottom:48px}
+.hero h1{font-size:clamp(46px,5.6vw,82px);margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .lead{margin-bottom:32px}
+.hero .ph{height:min(72svh,700px);min-height:420px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:28px;margin:0 0 36px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);justify-content:start}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1}
+.facts span{font-size:13.5px;color:var(--muted);margin-top:6px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes reveal{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+.hero [data-e]{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero [data-e="2"]{animation-delay:.12s}.hero [data-e="3"]{animation-delay:.24s}.hero [data-e="4"]{animation-delay:.36s}
+.hero .ph{animation:reveal 1.2s cubic-bezier(.7,0,.2,1) .1s both}
+
+/* imagination */
+.imag .grid{display:grid;grid-template-columns:5fr 4fr;gap:24px;align-items:stretch}
+.imag .ph.tall{aspect-ratio:4/3}
+.imag .side{display:grid;gap:24px;grid-template-rows:auto 1fr}
+.imag .side .ph{aspect-ratio:16/9}
+.ticks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;align-content:start}
+.ticks li{padding-left:22px;position:relative;font-size:16px}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--accent)}
+
+/* type moment */
+.statement{background:var(--dark);color:#efe9de;padding:clamp(88px,12vw,150px) 0}
+.statement p.big{font-family:var(--serif);font-size:clamp(40px,6.4vw,96px);line-height:1.02;letter-spacing:-.015em;margin:0;max-width:15ch}
+.statement p.big em{color:var(--stone)}
+.statement .row{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:end}
+.statement .row p.small{color:#bdb6a8;margin:0;max-width:40ch}
+.statement .word{display:inline-block;opacity:.18;transition:opacity .5s}
+.statement .word.on{opacity:1}
+
+/* ceremony */
+.ceremony .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ceremony .ph{aspect-ratio:3/2}
+.spec{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:28px 0}
+.spec div{padding:18px 0;border-bottom:1px solid var(--line)}
+.spec div:nth-child(odd){padding-right:16px}
+.spec b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1}
+.spec span{font-size:14px;color:var(--muted)}
+
+/* spaces */
+.spaces{background:var(--surface)}
+.space-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+.space{grid-column:span 2;display:flex;flex-direction:column}
+.space.wide{grid-column:span 3}
+.space .ph{aspect-ratio:3/2;margin-bottom:18px}
+.space h3{margin-bottom:8px}
+.space .cap{font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.space p{font-size:16px;color:var(--muted);margin:0}
+
+/* weekends */
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:56px}
+.day .ph{aspect-ratio:4/5;margin-bottom:16px}
+.day h3{font-size:28px;margin-bottom:6px}
+.day p{font-size:15.5px;color:var(--muted);margin:0}
+.included{display:grid;grid-template-columns:1fr 2fr;gap:40px;padding-top:40px;border-top:1px solid var(--line)}
+.included h3{font-size:34px}
+.included ul{columns:2;column-gap:40px;margin:0;padding:0;list-style:none}
+.included li{break-inside:avoid;padding:10px 0 10px 22px;border-bottom:1px solid var(--line);position:relative;font-size:16px}
+.included li::before{content:"";position:absolute;left:0;top:1.15em;width:10px;height:1px;background:var(--accent)}
+
+/* food */
+.food .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
+.food .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.food .mosaic .ph{aspect-ratio:1/1}
+.food .mosaic .ph:first-child{grid-column:span 2;aspect-ratio:2/1}
+
+/* stay */
+.stay{background:var(--surface)}
+.stay-grid{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:auto auto;gap:24px}
+.card{background:var(--bg);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{border-radius:0;aspect-ratio:16/10}
+.card .body{padding:24px 26px 28px}
+.card h3{margin-bottom:6px}
+.card .cap{font:600 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.card p{font-size:16px;color:var(--muted);margin:0}
+.card.big{grid-row:span 2}
+.card.big .ph{aspect-ratio:auto;flex:1;min-height:320px}
+.card.big .body{flex:0}
+
+/* story */
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.story .ph{aspect-ratio:4/5}
+.story .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.story .nums b{display:block;font-family:var(--serif);font-weight:400;font-size:40px;line-height:1}
+.story .nums span{font-size:14px;color:var(--muted)}
+
+/* gallery */
+.gallery{padding-top:0}
+.wall{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:220px;gap:16px}
+.wall .ph:nth-child(1){grid-column:span 5;grid-row:span 2}
+.wall .ph:nth-child(2){grid-column:span 4}
+.wall .ph:nth-child(3){grid-column:span 3}
+.wall .ph:nth-child(4){grid-column:span 3}
+.wall .ph:nth-child(5){grid-column:span 4}
+.wall .ph:nth-child(6){grid-column:span 12;grid-row:span 1}
+
+/* words */
+.words{background:var(--dark);color:#efe9de}
+.words .eyebrow{color:var(--stone)}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px}
+.quotes blockquote{margin:0;padding-top:28px;border-top:1px solid #3b443c}
+.quotes p{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.15;margin:0 0 20px}
+.quotes cite{font-style:normal;font-size:14px;color:#a8a294}
+.words .link{color:#efe9de}
+
+/* visit */
+.visit .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+.visit .big-addr{font-family:var(--serif);font-size:clamp(44px,5vw,72px);line-height:1;margin:0 0 28px}
+.contact-list{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
+.contact-list li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.contact-list li span:first-child{color:var(--muted)}
+.contact-list a{font-weight:600;text-decoration:none}
+.contact-list a:hover{color:var(--accent)}
+.visit .ph{aspect-ratio:4/3}
+.also{margin-top:40px;padding:28px;border:1px solid var(--line);border-radius:var(--r)}
+.also h3{font-size:28px;margin-bottom:8px}
+.also p{color:var(--muted);font-size:16px}
+
+/* footer */
+footer{background:var(--dark);color:#bdb6a8;padding:56px 0 40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer .brand{color:#efe9de;display:inline-block;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .fine{grid-column:1/-1;border-top:1px solid #3b443c;padding-top:20px;font-size:13px}
+
+/* phone action bar */
+.actbar{display:none}
+
+@media (max-width:1100px){
+  .nav ul{gap:18px}
+  .nav ul a{font-size:14px}
+}
+@media (max-width:960px){
+  .nav ul{display:none}
+  .nav.open ul{display:flex;position:fixed;inset:calc(var(--bar) + 69px) 0 0 0;background:var(--bg);flex-direction:column;gap:0;padding:16px var(--gut)}
+  .nav.open ul a{display:block;font-family:var(--serif);font-size:34px;padding:12px 0;border-bottom:1px solid var(--line);background:none}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r);background:transparent;cursor:pointer;font:600 13px var(--sans);color:var(--ink)}
+  .nav .btn-sm{display:none}
+  .hero .wrap,.ceremony .grid,.food .grid,.story .grid,.visit .grid,.sec-head,.imag .grid,.statement .row,.included{grid-template-columns:1fr}
+  .hero .wrap{gap:32px;padding-top:28px}
+  .hero .ph{height:auto;min-height:0;aspect-ratio:4/3;order:-1}
+  .space-grid{grid-template-columns:1fr 1fr}
+  .space,.space.wide{grid-column:span 1}
+  .days{grid-template-columns:1fr 1fr}
+  .stay-grid{grid-template-columns:1fr}
+  .card.big{grid-row:auto}
+  .card.big .ph{aspect-ratio:16/10;flex:none;min-height:0}
+  .wall{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
+  .wall .ph:nth-child(n){grid-column:span 1;grid-row:span 1}
+  .wall .ph:nth-child(1),.wall .ph:nth-child(6){grid-column:span 2;grid-row:span 1}
+  .quotes{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap>div:first-child{grid-column:1/-1}
+  .story .ph{aspect-ratio:4/3}
+}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:72px}
+  :root{--bar:44px}
+  .draft{font-size:12px;line-height:16px;white-space:normal;padding:6px 16px}
+  .brand{font-size:24px}
+  h3{font-size:27px}
+  .lead{font-size:17px}
+  .hero{min-height:0}
+  .facts{grid-template-columns:repeat(3,1fr);gap:12px}
+  .facts b{font-size:28px}
+  .facts span{font-size:12.5px}
+  .actions .btn{flex:1 1 100%}
+  .ticks{grid-template-columns:1fr}
+  .space-grid,.days{grid-template-columns:1fr}
+  .day .ph{aspect-ratio:4/3}
+  .included ul{columns:1}
+  .food .mosaic{gap:10px}
+  .wall{grid-auto-rows:160px;gap:10px}
+  .story .nums b{font-size:32px}
+  .contact-list li{flex-direction:column;gap:2px}
+  .visit .btn{width:100%}
+  .actbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,231,.97);border-top:1px solid var(--line)}
+  .actbar .btn{min-height:48px;padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .statement .word{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft">Free draft homepage made for Northside Farm by <a href="https://balestudios.com">Bale Studios</a> · Not live</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Northside Farm</a>
+    <nav aria-label="Main">
+      <ul id="menu">
+        <li><a href="#ceremony">Ceremony</a></li>
+        <li><a href="#spaces">Spaces</a></li>
+        <li><a href="#weekends">Weekends</a></li>
+        <li><a href="#food">Food</a></li>
+        <li><a href="#stay">Stay</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#visit">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://northsidefarm.co.uk/book-a-viewing/">Book a viewing</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-e="1">Exclusive-use wedding venue · Horsley, Northumberland</p>
+        <h1 data-e="2">A farm wedding in Northumberland, <em>yours alone</em> for up to three days</h1>
+        <p class="lead" data-e="3">A converted barn, courtyard and gin gang ceremony room, surrounded by 70 acres of uninterrupted land, lakes and woodland. No two weddings here look or feel the same.</p>
+        <div class="facts" data-e="3">
+          <div><b>£4,800</b><span>Prices from, depending on dates</span></div>
+          <div><b>150</b><span>Day guests, up to</span></div>
+          <div><b>250</b><span>Evening guests, up to</span></div>
+        </div>
+        <div class="actions" data-e="4">
+          <a class="btn btn-primary" href="https://northsidefarm.co.uk/book-a-viewing/">Book a viewing</a>
+          <a class="btn btn-ghost" href="https://northsidefarm.co.uk/wp-content/uploads/2024/12/Northside_Farm_Brochure.pdf">Download the brochure</a>
+        </div>
+      </div>
+      <div class="ph"><img src="img/hero-ceremony.jpg" alt="A couple at the front of a candlelit ceremony between sandstone walls at Northside Farm" width="1143" height="800" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <section class="imag" id="imagination">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Our no-restrictions policy</p>
+          <h2>Set your imagination free</h2>
+        </div>
+        <p>A candlelit ceremony among seasonal foliage. A gothic celebration with a thrash metal band. A festival wedding with a Ferris wheel. Whatever you dream of, our barn, gin gang and land are a blank canvas, and we are here to make it real.</p>
+      </div>
+      <div class="grid">
+        <div class="ph tall"><img src="img/party-sparklers.jpg" alt="Guests holding sparklers around a couple on the dance floor" width="1200" height="800" loading="lazy"></div>
+        <div class="side">
+          <div class="ph"><img src="img/party-smoke.jpg" alt="A wedding party with coloured smoke in the fields" width="900" height="475" loading="lazy"></div>
+          <ul class="ticks">
+            <li>Fireworks, from a registered company</li>
+            <li>Confetti, of course</li>
+            <li>Your own DJs and bands</li>
+            <li>Any decorations, any suppliers</li>
+            <li>Get married at any time you like</li>
+            <li>Carry the party on by the wigwams</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="About the estate">
+    <div class="wrap">
+      <div class="row">
+        <p class="big" id="say">Seventy acres of land, lakes and woodland. <em>One wedding at a time.</em></p>
+        <p class="small">From the moment you come up the long driveway through the rolling Northumberland landscape, the whole estate is yours. We host only one wedding each weekend or midweek, so your timings can be as flexible as you like.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ceremony" id="ceremony">
+    <div class="wrap grid">
+      <div class="ph"><img src="img/gin-gang.jpg" alt="The circular Gin Gang ceremony room with rows of white chairs and floor-to-ceiling windows" width="450" height="300" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Where you say your vows</p>
+        <h2>The Gin Gang, our ceremony room</h2>
+        <p class="lead" style="margin-top:20px">Designed only for ceremonies, this circular room has floor-to-ceiling windows with views over the fields, sandstone walls and an elegant vaulted ceiling. We converted it from the farm's old gin gang in 2019.</p>
+        <div class="spec">
+          <div><b>90</b><span>Ceremony guests in the Gin Gang</span></div>
+          <div><b>150</b><span>Ceremony guests in the Barn</span></div>
+          <div><b>Inside or out</b><span>Licensed for all civil ceremonies</span></div>
+          <div><b>No extra charge</b><span>For your choice of ceremony room</span></div>
+        </div>
+        <a class="link" href="https://northsidefarm.co.uk/book-a-viewing/">See the Gin Gang at a viewing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="spaces" id="spaces">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Our spaces</p>
+          <h2>A barn, a bar, a garden and a courtyard</h2>
+        </div>
+        <p>An all-weather venue: a fully heated barn for the celebration, lawns for summer and garden games, and a covered terrace so a drizzle never dampens the day.</p>
+      </div>
+      <div class="space-grid">
+        <article class="space wide">
+          <div class="ph"><img src="img/barn.jpg" alt="The barn laid with round tables, white linen and drapes" width="900" height="600" loading="lazy"></div>
+          <p class="cap">Ceremony 150 · Reception 250</p>
+          <h3>Barn</h3>
+          <p>A large, adaptable space with sandstone walls, big windows onto the fields, underfloor heating and vaulted ceilings with exposed beams.</p>
+        </article>
+        <article class="space wide">
+          <div class="ph"><img src="img/courtyard.jpg" alt="The flagstone courtyard at dusk with fairy lights and picnic benches" width="450" height="300" loading="lazy"></div>
+          <p class="cap">Open all year</p>
+          <h3>Courtyard</h3>
+          <p>A flagstone courtyard with an outdoor fireplace and seating, plus a covered area strung with fairy lights for cosy evenings under the open sky.</p>
+        </article>
+        <article class="space">
+          <div class="ph"><img src="img/bar.jpg" alt="The timber bar with stools and pendant lights" width="450" height="300" loading="lazy"></div>
+          <h3>Bar</h3>
+          <p>Fully stocked and staffed, with views of the garden and courtyard and comfy sofas inside.</p>
+        </article>
+        <article class="space">
+          <div class="ph"><img src="img/barn-garden.jpg" alt="White chairs set out on the barn garden lawn" width="450" height="300" loading="lazy"></div>
+          <h3>Barn Garden</h3>
+          <p>Landscaped lawns full of cottage flowers, with views over the fields and a pergola made for confetti.</p>
+        </article>
+        <article class="space">
+          <div class="ph"><img src="img/dressing-room.jpg" alt="A bride having her make-up done in the dressing room" width="450" height="300" loading="lazy"></div>
+          <h3>Dressing Room</h3>
+          <p>Inside the barn, with plenty of mirrors, plug sockets and comfortable seats for getting ready.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="weekends" id="weekends">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Wedding weekends</p>
+          <h2>Three days instead of one</h2>
+        </div>
+        <p>Choose a three-night wedding weekend, Friday to Monday, or a two-night midweek celebration, Tuesday to Thursday. Bonfires and street food or a formal affair: it is yours to shape.</p>
+      </div>
+      <div class="days">
+        <article class="day">
+          <div class="ph"><img src="img/weekend-friday.jpg" alt="A couple beside a vintage red tractor" width="450" height="499" loading="lazy"></div>
+          <h3>Friday</h3>
+          <p>The farm is yours from 12pm. Dress the barn, borrow our tractor, milk churns and festoon lights, then share a meal or a barbecue.</p>
+        </article>
+        <article class="day">
+          <div class="ph"><img src="img/weekend-saturday.jpg" alt="The barn dressed for a ceremony with bunting and white drapes" width="450" height="600" loading="lazy"></div>
+          <h3>Saturday</h3>
+          <p>Vows in the Gin Gang or barn, drinks wherever you like, then the wedding breakfast and the party, ending round the campfire.</p>
+        </article>
+        <article class="day">
+          <div class="ph"><img src="img/weekend-sunday.jpg" alt="Children playing in the garden" width="450" height="500" loading="lazy"></div>
+          <h3>Sunday</h3>
+          <p>A slow breakfast with your guests, lawn games in the fields, more food and drink, and time to open the gifts.</p>
+        </article>
+        <article class="day">
+          <div class="ph"><img src="img/weekend-monday.jpg" alt="A couple embracing in the fields at dusk" width="450" height="500" loading="lazy"></div>
+          <h3>Monday</h3>
+          <p>A departure breakfast with family and friends to close your Northside Farm wedding.</p>
+        </article>
+      </div>
+      <div class="included">
+        <h3>Included in a wedding weekend</h3>
+        <ul>
+          <li>Exclusive use of the venue</li>
+          <li>Tables, chairs, white linen and napkins, plus our props</li>
+          <li>Your choice of ceremony room</li>
+          <li>Evening fire pit in the courtyard</li>
+          <li>All 10 wigwams, with space for tents and caravans</li>
+          <li>PA system and microphone</li>
+          <li>A dedicated wedding coordinator and all staff</li>
+          <li>Fully stocked, staffed bar that takes cards</li>
+          <li>Wedding cake portioned for the evening</li>
+          <li>Plenty of parking for all guests</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="food" id="food">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Food and drink</p>
+        <h2>They say food is the language of love</h2>
+        <p class="lead" style="margin-top:20px">Our own catering team works with you on a menu made for your day: a formal wedding breakfast, afternoon tea, sharing platters or a traditional roast. Have something more unusual in mind? We will create it with you.</p>
+        <p style="color:var(--muted)">We source all our food locally. The bar opens an hour before your ceremony and stays open until midnight.</p>
+        <a class="link" href="https://northsidefarm.co.uk/weddings/our-food-and-drink/">See the 2026 and 2027 menus</a>
+      </div>
+      <div class="mosaic">
+        <div class="ph"><img src="img/food-sharing.jpg" alt="Slow-cooked Northumberland pulled pork on a sharing board" width="1000" height="667" loading="lazy"></div>
+        <div class="ph"><img src="img/food-canape.jpg" alt="Risotto canapés served on spoons" width="800" height="800" loading="lazy"></div>
+        <div class="ph"><img src="img/food-cheesecake.jpg" alt="Vanilla pod cheesecake with fresh strawberries" width="1000" height="667" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stay" id="stay">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Stay on the farm</p>
+          <h2>Room for everyone to stay the night</h2>
+        </div>
+        <p>All ten glamping pods are included in your wedding package. Charge guests for theirs if you like, and we will credit it against your venue hire, up to £2,000.</p>
+      </div>
+      <div class="stay-grid">
+        <article class="card big">
+          <div class="ph"><img src="img/stay-glamping.jpg" alt="A timber glamping pod lit up at night beside its fire pit" width="1400" height="933" loading="lazy"></div>
+          <div class="body">
+            <p class="cap">10 pods · up to 5 guests each</p>
+            <h3>Glamping pods</h3>
+            <p>Timber pods in our orchard, each named after the fruit tree planted around it, with its own fire pit, heating and decking. Four heated family bathrooms in the stable.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><img src="img/stay-fairytale.jpg" alt="One of the timber Fairytale Cottages" width="640" height="430" loading="lazy"></div>
+          <div class="body">
+            <p class="cap">4 cottages · sleep 2 · adults only</p>
+            <h3>Fairytale Cottages</h3>
+            <p>Built by us on the farm, with underfloor heating, a kitchen, a shower room and a patio facing the view.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="ph"><img src="img/stay-farmhouse.jpg" alt="The stone Farmhouse Cottage" width="709" height="457" loading="lazy"></div>
+          <div class="body">
+            <p class="cap">Sleeps 6</p>
+            <h3>Farmhouse Cottage</h3>
+            <p>Newly renovated, with a wood-burning stove, a big family kitchen and a freestanding bath in the main bedroom.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap grid">
+      <div class="ph"><img src="img/story-family.jpg" alt="The Northside Farm family by the stone barn" width="1200" height="800" loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Where it all began</p>
+        <h2>A family dairy farm, turned wedding venue</h2>
+        <p class="lead" style="margin-top:20px">We are Olivia and Ralph Lockey. Northside Farm has been in our family for generations, and in 2016 we decided to marry here ourselves.</p>
+        <p style="color:var(--muted)">It started as a glamping site. Guests began asking to pitch wedding marquees on the land, and loved the relaxed three days, the fireworks and having their pets with them. Little by little we built the courtyard and converted the gin gang, every inch by our own hands. We keep reinvesting in the land too: 1,000 new trees in the forest, and a lake kept for the wildlife.</p>
+        <div class="nums">
+          <div><b>2016</b><span>Our own wedding here</span></div>
+          <div><b>70</b><span>Acres of land</span></div>
+          <div><b>1,000</b><span>Trees planted</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Weddings at Northside Farm">
+    <div class="wrap">
+      <div class="wall">
+        <div class="ph"><img src="img/gallery-3.jpg" alt="Groomsmen climbing on a green tractor in front of the farmhouse" width="1000" height="667" loading="lazy"></div>
+        <div class="ph"><img src="img/gallery-1.jpg" alt="Bridesmaids laughing in the dressing room" width="1000" height="667" loading="lazy"></div>
+        <div class="ph"><img src="img/gallery-4.jpg" alt="A newly married couple kissing" width="900" height="475" loading="lazy"></div>
+        <div class="ph"><img src="img/gallery-6.jpg" alt="Children in heart-shaped sunglasses on a stone wall" width="1000" height="667" loading="lazy"></div>
+        <div class="ph"><img src="img/gallery-2.jpg" alt="Guests throwing confetti over a couple under the pergola" width="1000" height="667" loading="lazy"></div>
+        <div class="ph"><img src="img/farm-aerial.jpg" alt="Aerial view of Northside Farm, its barns and glamping pods among the fields" width="1200" height="712" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="words" aria-labelledby="words-h">
+    <div class="wrap">
+      <p class="eyebrow">Kind words</p>
+      <h2 id="words-h">What couples say about Northside Farm</h2>
+      <div class="quotes">
+        <blockquote>
+          <p>“What an amazing venue, staff were all lovely and looked after us all. Cannot recommend enough.”</p>
+        </blockquote>
+        <blockquote>
+          <p>“Beautiful place, very quick to respond to messages and queries, and go out of their way to help plan your big day. Cannot wait to get married here.”</p>
+        </blockquote>
+      </div>
+      <p style="margin-top:40px"><a class="link" href="https://northsidefarm.co.uk/reviews/">Read all our reviews</a></p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Come and see the farm</p>
+        <h2 class="big-addr">Horsley, Northumberland</h2>
+        <p class="lead">In the heart of Hadrian's Wall country, 15 miles from Newcastle and 12 miles from Hexham, with plenty of parking on site.</p>
+        <ul class="contact-list">
+          <li><span>Call</span><a href="tel:+447904119327">07904 119327</a></li>
+          <li><span>Email</span><a href="mailto:info@northsidefarm.co.uk">info@northsidefarm.co.uk</a></li>
+          <li><span>Address</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Northside+Farm+Horsley+NE15+0LZ">Northside Farm, Horsley NE15 0LZ</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/northsidefarmevents/">@northsidefarmevents</a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://northsidefarm.co.uk/book-a-viewing/">Book a viewing</a>
+          <a class="btn btn-ghost" href="https://northsidefarm.co.uk/contact-us/">Ask us a question</a>
+        </div>
+      </div>
+      <div>
+        <div class="ph"><img src="img/fields-sunset.jpg" alt="Sunset over the fields at Northside Farm" width="900" height="598" loading="lazy"></div>
+        <div class="also">
+          <h3>Meetings and events too</h3>
+          <p>The barn seats 150 delegates theatre style, with a screen, projector and PA, plus corporate wellness retreats and team-building days.</p>
+          <a class="link" href="https://northsidefarm.co.uk/events/">See meetings and events</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top">Northside Farm</a>
+      <p>Exclusive-use wedding and events venue in picturesque Northumberland, the heart of Hadrian's Wall country.</p>
+    </div>
+    <ul>
+      <li><a href="#ceremony">Ceremony</a></li>
+      <li><a href="#spaces">Spaces</a></li>
+      <li><a href="#weekends">Wedding weekends</a></li>
+      <li><a href="#stay">Stay</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://northsidefarm.co.uk/book-a-viewing/">Book a viewing</a></li>
+      <li><a href="https://northsidefarm.co.uk/weddings/frequently-asked-questions/">FAQs</a></li>
+      <li><a href="https://northsidefarm.co.uk/privacy-policy/">Privacy policy</a></li>
+      <li><a href="https://northsidefarm.co.uk/cookie-policy/">Cookie policy</a></li>
+    </ul>
+    <p class="fine">© Northside Farm · Horsley NE15 0LZ · 07904 119327</p>
+  </div>
+</footer>
+
+<div class="actbar">
+  <a class="btn btn-ghost" href="tel:+447904119327">Call us</a>
+  <a class="btn btn-primary" href="https://northsidefarm.co.uk/book-a-viewing/">Book a viewing</a>
+</div>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav'),b=nav.querySelector('.menu-btn');
+  b.addEventListener('click',function(){var o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.textContent=o?'Close':'Menu';});
+  nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu');b.textContent='Menu';});});
+  // statement: words light up as the line comes into view
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var say=document.getElementById('say');
+  function wrap(node){Array.from(node.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));}else{var s=document.createElement('span');s.className='word';s.textContent=w;f.appendChild(s);}});n.replaceWith(f);}else wrap(n);});}
+  wrap(say);
+  var ws=say.querySelectorAll('.word');
+  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){ws.forEach(function(w,i){setTimeout(function(){w.classList.add('on')},i*90)});o.disconnect();}})},{threshold:.5}).observe(say);
+})();
+</script>
+</body>
+</html>
