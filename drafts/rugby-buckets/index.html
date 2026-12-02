@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-GB" data-type="product">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Rugby Buckets · Bucket hats made from game-worn rugby shirts</title>
+<meta name="description" content="Rugby Buckets turns game-worn rugby shirts into one-of-a-kind bucket hats. Made in Wales. Send your jersey from £45, reversible from £55.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="other">
+<meta name="theme-color" content="#121212">
+<meta property="og:title" content="Rugby Buckets · The home of custom buckets">
+<meta property="og:description" content="Game-worn rugby shirts, turned into one-of-a-kind bucket hats. Made in Wales.">
+<meta property="og:image" content="img/workshop.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c8102e; --red-deep:#a00d25; --ink:#121212; --ink-2:#1d1d1d;
+  --plaster:#ecdcd2; --cream:#f7f1eb; --muted:#5d5550; --line:rgba(18,18,18,.14);
+  --green:#00843d; --white:#fff;
+  --display:"Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
+  --body:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bar:32px; --nav:68px; --gutter:clamp(16px,4vw,56px); --max:1320px;
+  --r:6px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + var(--nav))}
+body{font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--white);color:var(--ink);padding:10px 14px;border-radius:var(--r);font-weight:600}
+.skip:focus{top:calc(var(--bar) + 8px)}
+:focus-visible{outline:3px solid #ffb81c;outline-offset:3px}
+
+/* mock-up bar */
+.mockbar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:120;background:#000;color:#d8d2cc;font-size:12.5px;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mockbar p{margin:0;max-width:100%}
+.mockbar a{color:#fff;font-weight:600;text-underline-offset:3px}
+
+/* header */
+.site-head{position:fixed;top:var(--bar);left:0;right:0;z-index:110;height:var(--nav);background:var(--ink);color:var(--white);border-bottom:1px solid rgba(255,255,255,.08)}
+.site-head .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;text-decoration:none;min-height:44px}
+.brand img{height:44px;width:auto}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.01em;background-image:linear-gradient(var(--red),var(--red));background-size:0 2px;background-repeat:no-repeat;background-position:14px calc(100% - 10px);transition:background-size .25s var(--ease)}
+.nav a:hover{background-size:calc(100% - 28px) 2px}
+.head-cta{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;min-height:44px;min-width:44px;background:none;border:1px solid rgba(255,255,255,.3);border-radius:var(--r);color:#fff;font:600 14px var(--body);padding:0 14px;cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--r);font:700 16px/1 var(--body);letter-spacing:.01em;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s var(--ease),background-color .18s,color .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn .arr{transition:transform .2s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-deep)}
+.btn-line{border-color:currentColor;color:inherit;background:transparent}
+.btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#000}
+.btn-sm{min-height:44px;padding:0 18px;font-size:15px}
+
+/* type */
+.kicker{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase}
+.kicker::before{content:"";width:28px;height:3px;background:var(--red)}
+h1,h2,h3{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+h1{font-size:clamp(52px,6.6vw,104px)}
+h2{font-size:clamp(44px,6.2vw,96px)}
+h3{font-size:clamp(30px,2.6vw,40px);line-height:.95}
+.lede{font-size:clamp(17px,1.35vw,20px);max-width:36ch}
+
+main > section{position:relative}
+.screen{min-height:calc(100svh - var(--bar) - var(--nav));display:flex;align-items:center;padding:clamp(64px,9vh,110px) 0}
+.screen > .wrap{width:100%}
+
+/* hero */
+.hero{min-height:100svh;padding:calc(var(--bar) + var(--nav) + 40px) 0 0;display:flex;align-items:flex-end;color:#fff;background:var(--ink);overflow:hidden}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.9) 0%,rgba(12,12,12,.7) 34%,rgba(12,12,12,.1) 62%,rgba(12,12,12,0) 100%),linear-gradient(0deg,rgba(12,12,12,.55),rgba(12,12,12,0) 35%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(48px,9vh,96px)}
+.hero-copy{max-width:640px}
+.hero .kicker{color:#fff;margin-bottom:22px}
+.hero h1{margin-bottom:24px}
+.hero h1 .red{color:var(--red);display:block;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .lede{color:#efe8e2;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:600;font-size:15px;color:#fff;list-style:none}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+[data-enter]>*{animation:rise .9s var(--ease) both}
+[data-enter]>*:nth-child(2){animation-delay:.08s}
+[data-enter]>*:nth-child(3){animation-delay:.16s}
+[data-enter]>*:nth-child(4){animation-delay:.24s}
+[data-enter]>*:nth-child(5){animation-delay:.32s}
+.hero-photo img{animation:settle 1.6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.07)}to{transform:none}}
+
+/* shop */
+.shop{background:var(--cream)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,5vh,56px)}
+.sec-head .kicker{margin-bottom:16px}
+.sec-head p{max-width:42ch;color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px)}
+.card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#fff;border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 0 var(--line);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.card-photo{overflow:hidden;background:var(--plaster);aspect-ratio:4/5}
+.card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.card:hover .card-photo img{transform:scale(1.03)}
+.card-body{padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;border-radius:3px;background:var(--ink);color:#fff}
+.tag.red{background:var(--red)}
+.price{font-family:var(--display);font-weight:800;font-size:44px;line-height:1}
+.card-body p{color:var(--muted);font-size:15.5px}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;list-style:none}
+.sizes li{min-width:40px;height:34px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:4px;font:700 13px var(--body);padding:0 8px}
+.card .btn{margin-top:auto;width:100%}
+
+/* how it works */
+.how{background:var(--ink);color:#fff}
+.how .kicker{color:#fff;margin-bottom:16px}
+.how .sec-head p{color:#c9c1bb}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px);list-style:none;counter-reset:s;margin-bottom:clamp(32px,5vh,56px)}
+.steps li{border-top:3px solid var(--red);padding-top:18px}
+.steps .num{font-family:var(--display);font-weight:900;font-size:clamp(72px,7vw,112px);line-height:.8;color:transparent;-webkit-text-stroke:2px #fff;display:block;margin-bottom:16px}
+.steps h3{font-size:clamp(26px,2.2vw,34px);margin-bottom:10px}
+.steps p{color:#cfc7c1;font-size:15.5px}
+.notes{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(16px,2vw,28px);align-items:stretch}
+.note-list{list-style:none;display:grid;gap:10px}
+.note-list li{background:var(--ink-2);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:#e8e1db}
+.note-list b{color:#fff}
+.note-list li::before{content:"!";flex:0 0 26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 14px var(--body)}
+.size-table{background:var(--ink-2);border-radius:var(--r);padding:18px 20px}
+.size-table h3{font-size:26px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+th{font-weight:600;color:#a9a19b;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+td:last-child,th:last-child{text-align:right}
+tr:last-child td{border-bottom:0}
+
+/* story */
+.story{background:var(--plaster)}
+.story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.story-photo{border-radius:var(--r);overflow:hidden;aspect-ratio:1000/1100;max-height:calc(100svh - var(--bar) - var(--nav) - 120px);width:100%}
+.story-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .6s var(--ease)}
+.story-photo:hover img{transform:scale(1.02)}
+.story .kicker{margin-bottom:18px}
+.story h2{margin-bottom:24px}
+.story h2 em{font-style:normal;color:var(--red)}
+.story p{font-size:clamp(17px,1.3vw,19px);max-width:46ch;margin-bottom:24px}
+.shirts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:30px}
+.shirts li{font:700 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px;border-radius:999px;background:var(--cream);border:1.5px solid rgba(18,18,18,.16)}
+
+/* wales moment */
+.wales{background:var(--red);color:#fff;overflow:hidden}
+.wales .wrap{display:grid;gap:clamp(28px,5vh,56px)}
+.big-word{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.8;font-size:clamp(84px,17vw,260px);letter-spacing:-.005em}
+.big-word span{display:block}
+.big-word .outline{color:transparent;-webkit-text-stroke:2px #fff}
+.big-word span{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.big-word.on span{opacity:1;transform:none}
+.big-word.on span:nth-child(2){transition-delay:.12s}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);list-style:none}
+.pillars li{border-top:2px solid rgba(255,255,255,.55);padding-top:16px}
+.pillars h3{font-size:clamp(26px,2.2vw,34px);margin-bottom:8px}
+.pillars p{color:#ffe3e7;font-size:15.5px;max-width:34ch}
+
+/* contact */
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end}
+.contact .kicker{margin-bottom:18px}
+.contact h2{margin-bottom:22px}
+.contact p{color:var(--muted);max-width:40ch;margin-bottom:28px}
+.mail{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(30px,3.6vw,56px);line-height:1;text-decoration:none;word-break:break-all;background-image:linear-gradient(var(--red),var(--red));background-size:100% 3px;background-repeat:no-repeat;background-position:0 100%;padding-bottom:8px;transition:color .2s}
+.mail:hover{color:var(--red)}
+.contact-card{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(24px,3vw,40px);display:grid;gap:18px}
+.contact-card h3{font-size:clamp(30px,2.6vw,40px)}
+.contact-card p{color:#cfc7c1;margin:0}
+.contact-card .row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* footer */
+.foot{background:#000;color:#cfc7c1;padding:56px 0 calc(32px + env(safe-area-inset-bottom))}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;flex-wrap:wrap;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-top img{height:64px;width:auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 8px;list-style:none}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600;color:#fff}
+.foot-links a:hover{color:var(--red)}
+.foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:14px}
+.foot-bot a{color:#fff}
+.flag{display:inline-flex;align-items:center;gap:8px}
+.flag i{width:22px;height:14px;border-radius:2px;background:linear-gradient(180deg,#fff 50%,var(--green) 50%);display:inline-block}
+
+/* phone */
+@media (max-width:960px){
+  .nav{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .head-cta .btn{display:none}
+  .nav.open{display:flex;position:fixed;top:calc(var(--bar) + var(--nav));left:0;right:0;bottom:0;background:var(--ink);flex-direction:column;align-items:stretch;padding:24px var(--gutter);gap:0}
+  .nav.open a{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:44px;min-height:72px;border-bottom:1px solid rgba(255,255,255,.1);padding:0;background:none}
+  .grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .notes,.story-grid,.contact-grid{grid-template-columns:1fr}
+  .story-photo{max-height:none}
+}
+@media (max-width:640px){
+  :root{--nav:60px;--bar:40px}
+  body{font-size:16px}
+  .mockbar{font-size:11.5px;line-height:1.3;white-space:normal;padding:0 16px}
+  .k-long{display:none}
+  .brand img{height:36px}
+  .hero{align-items:flex-end}
+  .hero-photo img{object-position:64% 30%}
+  .hero::after{background:linear-gradient(0deg,rgba(12,12,12,.95) 0%,rgba(12,12,12,.78) 42%,rgba(12,12,12,.1) 70%,rgba(12,12,12,.15) 100%)}
+  .hero .wrap{padding-bottom:32px}
+  .hero h1{font-size:clamp(50px,15vw,64px);margin-bottom:16px}
+  .hero .lede{margin-bottom:22px}
+  .hero-actions{margin-bottom:22px}
+  .hero-actions .btn{width:100%}
+  .facts{gap:8px 18px;font-size:14px}
+  .card{grid-template-columns:1fr}
+  .card-photo{aspect-ratio:1/1}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps li{display:grid;grid-template-columns:72px 1fr;column-gap:16px}
+  .steps .num{grid-row:span 2;font-size:72px;margin:0}
+  .pillars{grid-template-columns:1fr}
+  .contact-card .row .btn{width:100%}
+  .screen{padding:72px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .big-word span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="mockbar" role="note"><p>Free mock-up homepage made for Rugby Buckets by <a href="https://balestudios.com">Bale Studios</a> · Not live</p></div>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rugby Buckets home"><img src="img/logo-white.png" alt="Rugby Buckets" width="600" height="345"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#send">Send Your Jersey</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-red btn-sm" href="https://rugbybuckets.com/collections/all">Shop buckets</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-photo"><img src="img/workshop.jpg" alt="Three players in game-worn rugby shirts at the Rugby Buckets work table, one wearing a red Wales bucket hat" width="1600" height="1067" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="hero-copy" data-enter>
+        <span class="kicker">Made in Wales<span class="k-long">&nbsp;· The home of custom buckets</span></span>
+        <h1>Your rugby shirt. <span class="red">Now a bucket hat.</span></h1>
+        <p class="lede">Rugby Buckets turns game-worn jerseys into bucket hats. Send us yours and get back a hat nobody else has.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="https://rugbybuckets.com/collections/all">Shop the buckets <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="https://rugbybuckets.com/products/send-your-jersey-to-be-bucketed-1">Send your jersey</a>
+        </div>
+        <ul class="facts">
+          <li>From £45</li>
+          <li>Sizes S to XL</li>
+          <li>Every hat one of a kind</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop screen" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Shop</span>
+          <h2>Two buckets.<br>Your shirt.</h2>
+        </div>
+        <p>Pick a style, check out, then post us your jersey. We do the rest.</p>
+      </div>
+      <div class="grid-2">
+        <a class="card" href="https://rugbybuckets.com/products/send-your-jersey-to-be-bucketed-1">
+          <div class="card-photo"><img src="img/classic-wales.jpg" alt="Red Wales bucket hat made from a game-worn shirt" width="1003" height="950" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">One jersey</span>
+            <h3>Send Your Jersey</h3>
+            <div class="price">£45</div>
+            <p>Your jersey, turned into a one-of-a-kind bucket hat.</p>
+            <ul class="sizes" aria-label="Sizes"><li>S</li><li>M</li><li>L</li><li>XL</li></ul>
+            <span class="btn btn-ink">Add to bag · £45</span>
+          </div>
+        </a>
+        <a class="card" href="https://rugbybuckets.com/products/send-your-jersey-to-be-bucketed">
+          <div class="card-photo"><img src="img/reversible-duo.jpg" alt="Two models in Rugby Buckets hats, one red Wales, one navy England" width="1080" height="1350" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag red">Two jerseys</span>
+            <h3>Reversible Bucket</h3>
+            <div class="price">£55</div>
+            <p>Two jerseys, one hat. Wear it either way out.</p>
+            <ul class="sizes" aria-label="Sizes"><li>S</li><li>M</li><li>L</li><li>XL</li></ul>
+            <span class="btn btn-red">Add to bag · £55</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="how screen" id="send">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Send Your Jersey</span>
+          <h2>Post a shirt.<br>Get a bucket.</h2>
+        </div>
+        <p>All custom orders take up to 3 weeks to come back to you, counted from the day your shirts reach us.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="num" aria-hidden="true">01</span><h3>Check out</h3><p>Add your bucket to the bag, choose a size and check out.</p></li>
+        <li><span class="num" aria-hidden="true">02</span><h3>Post it</h3><p>Your order confirmation shows where to send your jersey. Put a note inside with your name.</p></li>
+        <li><span class="num" aria-hidden="true">03</span><h3>We make it</h3><p>When your jersey lands, we get to work turning it into a one-of-a-kind bucket hat.</p></li>
+        <li><span class="num" aria-hidden="true">04</span><h3>It comes home</h3><p>When your hat is finished, you get an email confirming return shipping.</p></li>
+      </ol>
+      <div class="notes">
+        <ul class="note-list">
+          <li><span><b>Reversible Bucket needs two jerseys.</b> Add your name and order number to the note in the parcel.</span></li>
+          <li><span><b>Smallest jersey we can bucket: kids medium.</b> Anything bigger is fine.</span></li>
+        </ul>
+        <div class="size-table">
+          <h3>Size guide</h3>
+          <table>
+            <thead><tr><th scope="col">Head size</th><th scope="col">cm</th></tr></thead>
+            <tbody>
+              <tr><td>Small</td><td>53–55</td></tr>
+              <tr><td>Medium</td><td>56–58</td></tr>
+              <tr><td>Large</td><td>59–61</td></tr>
+              <tr><td>Extra Large</td><td>62–64</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story screen" id="story">
+    <div class="wrap story-grid">
+      <div class="story-photo"><img src="img/joe-marler-bucket.jpg" alt="Joe Marler wearing his custom Rugby Buckets bucket hat" width="1000" height="1218" loading="lazy"></div>
+      <div>
+        <span class="kicker">Story</span>
+        <h2>One of a kind <em>for Joe.</em></h2>
+        <p>We had the privilege of creating a one-of-a-kind custom bucket for Joe Marler. We used a mix of Joe’s England, Harlequins, Barbarians and British &amp; Irish Lions game-worn shirts to make it.</p>
+        <ul class="shirts" aria-label="Shirts used">
+          <li>England</li><li>Harlequins</li><li>Barbarians</li><li>British &amp; Irish Lions</li>
+        </ul>
+        <a class="btn btn-ink" href="https://rugbybuckets.com/products/send-your-jersey-to-be-bucketed-1">Make yours <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wales screen" id="wales" aria-labelledby="wales-h">
+    <div class="wrap">
+      <h2 class="big-word" id="wales-h"><span>Made in</span><span class="outline">Wales.</span></h2>
+      <ul class="pillars">
+        <li><h3>Game-worn shirts</h3><p>Every bucket starts life as a real rugby jersey.</p></li>
+        <li><h3>One of a kind</h3><p>No two shirts are the same, so no two hats are either.</p></li>
+        <li><h3>Your colours</h3><p>Your club, your country, your old kit. Sent to us, sent back as a hat.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact screen" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="kicker">Contact</span>
+        <h2>Questions? Drop us a line.</h2>
+        <p>For all questions about your order, your jersey or a custom piece, email us.</p>
+        <a class="mail" href="mailto:rugbybuckets@outlook.com">rugbybuckets@outlook.com</a>
+      </div>
+      <div class="contact-card">
+        <h3>Got a shirt in the drawer?</h3>
+        <p>Turn it into a bucket hat from £45. Reversible, with two jerseys, from £55.</p>
+        <div class="row">
+          <a class="btn btn-red" href="https://rugbybuckets.com/products/send-your-jersey-to-be-bucketed-1">Send your jersey</a>
+          <a class="btn btn-line" href="https://rugbybuckets.com/products/send-your-jersey-to-be-bucketed">Go reversible</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <img src="img/logo-white.png" alt="Rugby Buckets" width="600" height="345" loading="lazy">
+      <ul class="foot-links">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#send">Send Your Jersey</a></li>
+        <li><a href="#story">Story</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://rugbybuckets.com/policies/privacy-policy">Privacy policy</a></li>
+      </ul>
+    </div>
+    <div class="foot-bot">
+      <span class="flag"><i aria-hidden="true"></i>Made in Wales</span>
+      <span>© Rugby Buckets · <a href="mailto:rugbybuckets@outlook.com">rugbybuckets@outlook.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+  b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'&&n.classList.contains('open')){b.click()}});
+  var w=document.querySelector('.big-word');
+  if(!('IntersectionObserver' in window)){w.classList.add('on');return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){w.classList.add('on');io.disconnect()}})},{threshold:.35});
+  io.observe(w);
+})();
+</script>
+</body>
+</html>
