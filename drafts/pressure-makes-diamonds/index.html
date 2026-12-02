@@ -152,6 +152,7 @@ h2.disp{font-size:clamp(40px,6.2vw,88px)}
 .pcard-img{position:relative;width:100%;aspect-ratio:848/1264;overflow:hidden;border-radius:var(--r);background:#efefed;margin-bottom:8px}
 .pcard-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .35s}
 .pcard-img .alt{opacity:0}
+@media (hover:none){.pcard-img .alt{display:none}}
 .pcard a:hover .pcard-img img{transform:scale(1.03)}
 .pcard a:hover .pcard-img .alt{opacity:1}
 .pcard-t{font-weight:600;font-size:15px;flex:1 1 60%}
